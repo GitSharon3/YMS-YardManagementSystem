@@ -1,0 +1,742 @@
+.gateOpsLayout {
+  display: grid;
+  grid-template-columns: minmax(520px, 1fr) 460px;
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.gateOpsHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.gateOpsHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.gateOpsCreateCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.gateOpsCreateCopy {
+  color: rgba(15, 23, 42, 0.72);
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.gateOpsCreateActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.gateOpsRight {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.gateOpsSidePanel {
+  position: sticky;
+  top: 92px;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  box-shadow: 0 18px 60px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+  transform: translateX(18px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 260ms ease, opacity 260ms ease;
+}
+
+.gateOpsSidePanel.open {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gateOpsPanelScroll {
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+  scroll-behavior: smooth;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.gateOpsPanelSection {
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.01);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+  padding: 1rem;
+}
+
+.gateOpsLeft {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.gateOpsToolbar {
+  display: grid;
+  grid-template-columns: 1fr 140px;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+@media (max-width: 1100px) {
+  .gateOpsLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .gateOpsSidePanel {
+    position: relative;
+    top: auto;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .gateOpsPanelScroll {
+    max-height: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .gateOpsToolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .gateOpsCreateCard {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gateOpsCreateActions {
+    justify-content: stretch;
+  }
+
+  .gateOpsActionBtn {
+    width: 100%;
+  }
+}
+
+.gateOpsSearch {
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  padding: 0 0.8rem;
+  outline: none;
+  transition: box-shadow 160ms ease, border-color 160ms ease;
+  font-weight: 750;
+  color: rgba(15, 23, 42, 0.82);
+}
+
+.gateOpsSearch:focus {
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+.gateOpsSelect {
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  padding: 0 0.7rem;
+  background: #ffffff;
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.75);
+  outline: none;
+}
+
+.gateOpsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.gateOpsRow {
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 0.8rem;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.02);
+  cursor: pointer;
+  transition: transform 170ms ease, box-shadow 170ms ease, border-color 170ms ease;
+}
+
+.gateOpsRow:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.06);
+}
+
+.gateOpsRow.active {
+  border-color: rgba(37, 99, 235, 0.3);
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.gateOpsRowTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.gateOpsRowTitle {
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.9);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+
+.gateOpsRowMeta {
+  margin-top: 0.65rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 0.8rem;
+}
+
+.gateOpsMetaLabel {
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(15, 23, 42, 0.55);
+}
+
+.gateOpsMetaValue {
+  margin-top: 0.2rem;
+  font-weight: 850;
+  color: rgba(15, 23, 42, 0.82);
+}
+
+.gateOpsDot {
+  margin: 0 0.35rem;
+  color: rgba(15, 23, 42, 0.35);
+}
+
+.gateOpsMono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+}
+
+.gateOpsDetails {
+  position: sticky;
+  top: 92px;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  box-shadow: 0 18px 60px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+  transform: translateX(18px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 260ms ease, opacity 260ms ease;
+}
+
+.gateOpsTimelineCard {
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  box-shadow: 0 18px 60px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.gateOpsTimelineInner {
+  padding: 1rem;
+}
+
+.gateOpsTimelineHeader {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.gateOpsTimelineTitle {
+  font-weight: 950;
+}
+
+.gateOpsDetails.open {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gateOpsDetailsInner {
+  padding: 1rem;
+}
+
+.gateOpsDetailsHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.gateOpsDetailsHeader > div:last-child {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+.gateOpsDetailsTitle {
+  font-weight: 950;
+}
+
+.gateOpsDetailsSub {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: rgba(15, 23, 42, 0.6);
+}
+
+.activityList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.activityRow {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.85rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.02);
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.activityRow:hover {
+  transform: translateY(-1px);
+  border-color: rgba(37, 99, 235, 0.22);
+  background: rgba(37, 99, 235, 0.05);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.06);
+}
+
+.activityIcon {
+  height: 10px;
+  width: 10px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.7);
+}
+
+.activityTitle {
+  font-weight: 800;
+}
+
+.activityDesc {
+  margin-top: 0.15rem;
+  color: rgba(15, 23, 42, 0.55);
+  font-size: 0.9rem;
+}
+
+.activityMeta {
+  font-size: 0.82rem;
+  color: rgba(15, 23, 42, 0.55);
+}
+
+.gateOpsBtn {
+  height: 30px;
+  padding: 0 0.6rem;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: rgba(15, 23, 42, 0.78);
+  font-weight: 900;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.gateOpsBtn.danger {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.08);
+  color: rgba(185, 28, 28, 0.92);
+}
+
+.gateOpsBtn.danger:hover {
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.gateOpsBtn:hover {
+  transform: translateY(-1px);
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.gateOpsBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.gateOpsDetailGrid {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 0.8rem;
+}
+
+.gateOpsDetailField {
+  min-width: 0;
+}
+
+.gateOpsDetailLabel {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.6);
+}
+
+.gateOpsDetailValue {
+  margin-top: 0.2rem;
+  font-weight: 850;
+  color: rgba(15, 23, 42, 0.85);
+}
+
+.gateOpsDetailMuted {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.6);
+}
+
+.gateOpsActions {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.gateOpsActionsLabel {
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(15, 23, 42, 0.55);
+}
+
+.gateOpsActionsRow {
+  margin-top: 0.6rem;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.gateOpsTimeline {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.gateOpsTimelineLabel {
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(15, 23, 42, 0.55);
+}
+
+.gateOpsTimelineSub {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.7);
+}
+
+.gateOpsTimeline .activityList {
+  margin-top: 0.75rem;
+}
+
+.gateOpsActionBtn {
+  height: 34px;
+  padding: 0 0.85rem;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(15, 23, 42, 0.02);
+  cursor: pointer;
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.78);
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.gateOpsActionBtn:hover {
+  transform: translateY(-1px);
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.gateOpsActionBtn.primary {
+  border-color: rgba(37, 99, 235, 0.35);
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.gateOpsActionBtn.primary:hover {
+  background: #1d4ed8;
+}
+
+.gateOpsActionBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.gateOpsModalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  pointer-events: auto;
+}
+
+.gateOpsModal {
+  width: min(980px, 100%);
+  border-radius: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+  position: relative;
+  pointer-events: auto;
+}
+
+.gateOpsModalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1rem 1rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  gap: 0.75rem;
+}
+
+.gateOpsModalTitle {
+  font-weight: 950;
+}
+
+.gateOpsModalSub {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: rgba(15, 23, 42, 0.6);
+}
+
+.gateOpsModalClose {
+  height: 34px;
+  width: 34px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(15, 23, 42, 0.02);
+  cursor: pointer;
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.7);
+}
+
+.gateOpsModalClose:hover {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.gateOpsModalBody {
+  padding: 1rem;
+  max-height: calc(100vh - 200px);
+  overflow: auto;
+}
+
+.gateOpsExceptionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.gateOpsModalHint {
+  padding: 0.75rem 0.85rem;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.02);
+  color: rgba(15, 23, 42, 0.72);
+  font-weight: 750;
+}
+
+.gateOpsStrong {
+  font-weight: 950;
+  color: rgba(15, 23, 42, 0.9);
+}
+
+.gateOpsModalActions {
+  margin-top: 0.85rem;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.gateOpsModalBtn {
+  height: 38px;
+  padding: 0 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  cursor: pointer;
+  color: rgba(15, 23, 42, 0.8);
+  font-weight: 950;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.gateOpsModalBtn:hover {
+  transform: translateY(-1px);
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.gateOpsModalBtn.primary {
+  border-color: rgba(37, 99, 235, 0.35);
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.gateOpsModalBtn.primary:hover {
+  background: #1d4ed8;
+}
+
+.gateOpsModalBtn.danger {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.08);
+  color: rgba(185, 28, 28, 0.92);
+}
+
+.gateOpsModalBtn.danger:hover {
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.gateOpsModalBtn.danger.active {
+  border-color: rgba(239, 68, 68, 0.55);
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.gateOpsModalBtn.danger.active:hover {
+  background: #dc2626;
+}
+
+.gateOpsDenyBlock {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.gateOpsDenyTitle {
+  font-size: 0.82rem;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(15, 23, 42, 0.55);
+}
+
+.gateOpsField {
+  margin-top: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.gateOpsFieldLabel {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.6);
+}
+
+.gateOpsFieldSelect {
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  padding: 0 0.75rem;
+  background: #ffffff;
+  outline: none;
+  font-weight: 850;
+  color: rgba(15, 23, 42, 0.82);
+}
+
+.gateOpsFieldSelect:focus {
+  border-color: rgba(37, 99, 235, 0.4);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.gateOpsFieldTextarea {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  padding: 0.75rem;
+  background: #ffffff;
+  outline: none;
+  font-weight: 750;
+  color: rgba(15, 23, 42, 0.82);
+  resize: vertical;
+}
+
+.gateOpsFieldTextarea:focus {
+  border-color: rgba(37, 99, 235, 0.4);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.gateOpsModalFooter {
+  margin-top: 0.85rem;
+  font-size: 0.82rem;
+  color: rgba(15, 23, 42, 0.55);
+}
+
+@media (max-width: 1100px) {
+  .gateOpsLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .gateOpsRight {
+    gap: 0.9rem;
+  }
+
+  .gateOpsSidePanel {
+    position: static;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .gateOpsPanelScroll {
+    max-height: none;
+  }
+
+  .gateOpsDetails {
+    position: static;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .gateOpsToolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .gateOpsRowMeta {
+    grid-template-columns: 1fr;
+  }
+
+  .gateOpsDetailGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .gateOpsExceptionGrid {
+    grid-template-columns: 1fr;
+  }
+}

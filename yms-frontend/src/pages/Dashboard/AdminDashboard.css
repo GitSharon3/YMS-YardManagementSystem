@@ -1,0 +1,1803 @@
+.ymsShell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 264px 1fr;
+  background: #f4f6fb;
+  color: #0f172a;
+}
+
+@media (max-width: 380px) {
+  .kpiGrid > * {
+    width: 145px;
+  }
+
+  .dashStatCard {
+    padding: 0.6rem 0.65rem;
+    min-height: 68px;
+    border-radius: 10px;
+  }
+
+  .dashStatValue {
+    font-size: 1.15rem;
+  }
+
+  .dashStatLabel {
+    font-size: 0.72rem;
+  }
+
+  .dashStatSubtitle {
+    font-size: 0.65rem;
+  }
+}
+
+.ymsSidebar {
+  background: #ffffff;
+  border-right: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.ymsBrand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0.4rem;
+}
+
+.ymsBrandMark {
+  height: 36px;
+  width: 36px;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.ymsBrandTitle {
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+}
+
+.ymsBrandSub {
+  margin-top: 0.05rem;
+  font-size: 0.85rem;
+  color: rgba(15, 23, 42, 0.55);
+}
+
+.ymsNav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ymsNavItem {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  text-decoration: none;
+  color: rgba(15, 23, 42, 0.75);
+}
+
+.ymsNavItem:hover {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.ymsNavItem.active {
+  background: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+}
+
+.ymsNavIcon {
+  color: currentColor;
+  display: inline-flex;
+}
+
+.ymsNavLabel {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.ymsSidebarFooter {
+  margin-top: auto;
+  padding: 0.6rem 0.75rem 0.35rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.ymsSidebarHint {
+  font-size: 0.78rem;
+  color: rgba(15, 23, 42, 0.55);
+  text-align: center;
+}
+
+.ymsMain {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ymsTopbar {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.4rem;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.ymsTopbarLeft {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.ymsTopbarTitle {
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ymsTopbarRight {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-shrink: 0;
+}
+
+.ymsUser {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.ymsUserWrap {
+  position: relative;
+}
+
+.ymsUserBtn {
+  border: 0;
+  cursor: pointer;
+}
+
+.ymsUserBtn:hover {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+.ymsUserBtn.open {
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.ymsUserAvatar {
+  height: 34px;
+  width: 34px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.ymsUserMeta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  min-width: 0;
+}
+
+.ymsUserName {
+  font-weight: 700;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ymsUserRole {
+  font-size: 0.8rem;
+  color: rgba(15, 23, 42, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ymsLogout {
+  height: 38px;
+  padding: 0 0.9rem;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  cursor: pointer;
+  color: rgba(15, 23, 42, 0.8);
+  font-weight: 700;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ymsLogout:hover {
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.ymsUserMenu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(340px, calc(100vw - 24px));
+  max-height: calc(100vh - 96px);
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
+  overflow: hidden;
+  z-index: 30;
+}
+
+@media (max-width: 860px) {
+  .ymsUserMenu {
+    width: min(420px, calc(100vw - 24px));
+  }
+}
+
+@media (max-width: 640px) {
+  .ymsUserMenu {
+    position: fixed;
+    top: 76px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: calc(100vh - 88px);
+    z-index: 1000;
+  }
+}
+
+.ymsUserMenuHeader {
+  padding: 0.85rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.ymsUserMenuTitle {
+  font-weight: 900;
+}
+
+.ymsUserMenuClose {
+  height: 34px;
+  width: 34px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  cursor: pointer;
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.75);
+}
+
+.ymsUserMenuClose:hover {
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.ymsUserMenuLoading {
+  padding: 1rem;
+  color: rgba(15, 23, 42, 0.65);
+}
+
+.ymsUserMenuBody {
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .ymsUserMenuBody {
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.ymsUserMenuField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ymsUserMenuLabel {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.65);
+}
+
+.ymsUserMenuInput {
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  padding: 0 0.75rem;
+  outline: none;
+}
+
+.ymsUserMenuInput:focus {
+  border-color: rgba(37, 99, 235, 0.55);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+.ymsUserMenuHint {
+  font-size: 0.78rem;
+  color: rgba(15, 23, 42, 0.55);
+}
+
+.ymsUserMenuSuccess {
+  padding: 0.6rem 0.75rem;
+  border-radius: 14px;
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  background: rgba(34, 197, 94, 0.1);
+  color: #15803d;
+  font-weight: 800;
+}
+
+.ymsUserMenuActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.15rem;
+}
+
+.ymsMobileMenuBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 8px;
+  margin-right: 12px;
+  cursor: pointer;
+  color: #64748b;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.ymsMobileMenuBtn:hover {
+  background-color: #f1f5f9;
+}
+
+.ymsMobileMenuBtn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.ymsUserMenuBtn {
+  height: 38px;
+  padding: 0 0.9rem;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  cursor: pointer;
+  color: rgba(15, 23, 42, 0.8);
+  font-weight: 800;
+}
+
+.ymsUserMenuBtn:hover {
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.ymsUserMenuBtnPrimary {
+  border-color: rgba(37, 99, 235, 0.35);
+  background: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+}
+
+.ymsUserMenuBtnPrimary:hover {
+  background: rgba(37, 99, 235, 0.14);
+}
+
+.ymsUserMenuBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ymsContent {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.ymsPage {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ymsPageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ymsPageTitle {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.ymsPageSub {
+  margin-top: 0.25rem;
+  color: rgba(15, 23, 42, 0.6);
+  font-size: 0.92rem;
+}
+
+.ymsLoading {
+  padding: 1rem;
+  color: rgba(15, 23, 42, 0.65);
+}
+
+.ymsError {
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  background: rgba(239, 68, 68, 0.08);
+  color: #b91c1c;
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.9rem;
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+  animation: dashFadeUp 380ms ease-out both;
+}
+
+/* Large screens - 5 columns */
+@media (min-width: 1440px) {
+  .kpiGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Desktop - 5 columns or auto-fit */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .kpiGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Tablet landscape - 3 columns */
+@media (min-width: 860px) and (max-width: 1199px) {
+  .kpiGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Tablet portrait - 2 columns */
+@media (min-width: 640px) and (max-width: 859px) {
+  .kpiGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@keyframes dashFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+/* Large Desktop - wider right column */
+@media (min-width: 1440px) {
+  .grid2 {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 420px);
+  }
+}
+
+/* Tablet and below - stack columns */
+@media (max-width: 1100px) {
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.dashCard {
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  box-shadow: 0 16px 50px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+  min-width: 0;
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.dashCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.18);
+  box-shadow: 0 22px 70px rgba(15, 23, 42, 0.10);
+}
+
+.dashCardHeader {
+  padding: 1rem 1rem 0.75rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dashCardTitle {
+  font-weight: 800;
+}
+
+.dashCardDesc {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  color: rgba(15, 23, 42, 0.6);
+}
+
+.dashCardBody {
+  padding: 0.9rem 1rem 1rem;
+}
+
+.dashStatCard {
+  border-radius: 16px;
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  background:
+    radial-gradient(1200px 250px at 0% 0%, rgba(37, 99, 235, 0.12), rgba(37, 99, 235, 0.00)),
+    #ffffff;
+  padding: 1rem 1rem;
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 14px 44px rgba(15, 23, 42, 0.08);
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.dashStatCard:hover {
+  transform: translateY(-2px) scale(1.01);
+  border-color: rgba(37, 99, 235, 0.34);
+  box-shadow: 0 22px 70px rgba(15, 23, 42, 0.12);
+  background:
+    radial-gradient(1200px 250px at 0% 0%, rgba(37, 99, 235, 0.16), rgba(37, 99, 235, 0.00)),
+    #ffffff;
+}
+
+.dashStatLabel {
+  font-size: 0.9rem;
+  color: rgba(15, 23, 42, 0.72);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.dashStatValue {
+  margin-top: 0.35rem;
+  font-size: 1.75rem;
+  font-weight: 950;
+  letter-spacing: -0.02em;
+  color: rgba(15, 23, 42, 0.92);
+  line-height: 1.05;
+}
+
+.dashStatSubtitle {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: rgba(15, 23, 42, 0.62);
+}
+
+.masonry2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.75fr);
+  gap: 0.9rem;
+  align-items: start;
+  grid-auto-flow: row dense;
+}
+
+.masonry2 > :last-child {
+  grid-column: 1 / -1;
+}
+
+.masonry2 > * {
+  transition:
+    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.donutWrap {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.donutCenter {
+  font-size: 22px;
+  font-weight: 900;
+  fill: rgba(15, 23, 42, 0.85);
+}
+
+.donutCenterSub {
+  font-size: 12px;
+  fill: rgba(15, 23, 42, 0.55);
+}
+
+.donutLegend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.legendRow {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: rgba(15, 23, 42, 0.75);
+}
+
+.legendDot {
+  height: 10px;
+  width: 10px;
+  border-radius: 999px;
+}
+
+.legendValue {
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.85);
+}
+
+.barGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.barCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  height: 100%;
+}
+
+.barTrack {
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.05);
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.barFill {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.barMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.barLabel {
+  font-size: 0.8rem;
+  color: rgba(15, 23, 42, 0.55);
+}
+
+.barValue {
+  font-weight: 800;
+}
+
+.tableWrap {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tableHeader,
+.tableRow {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1.2fr 1.2fr;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  align-items: center;
+}
+
+.tableHeader {
+  background: rgba(15, 23, 42, 0.03);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.65);
+}
+
+.tableRow {
+  background: #ffffff;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  font-size: 0.92rem;
+  transition:
+    background 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tableRow:hover {
+  background: rgba(37, 99, 235, 0.05);
+  transform: translateX(2px);
+}
+
+.cellStrong {
+  font-weight: 800;
+}
+
+.tableEmpty {
+  padding: 1rem;
+  color: rgba(15, 23, 42, 0.55);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border: 1px solid transparent;
+}
+
+.badge.success {
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.25);
+  color: #15803d;
+}
+
+.badge.warn {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.25);
+  color: #b45309;
+}
+
+.badge.info {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(37, 99, 235, 0.25);
+  color: #1d4ed8;
+}
+
+.badge.danger {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.25);
+  color: #b91c1c;
+}
+
+.badge.neutral {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: rgba(15, 23, 42, 0.75);
+}
+
+.yardMap {
+  width: 100%;
+}
+
+.yardMapSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.apptList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-height: 320px;
+  overflow: auto;
+  padding-right: 0.25rem;
+  scroll-behavior: smooth;
+}
+
+.apptRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.8rem;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.02);
+}
+
+.apptTitle {
+  font-weight: 800;
+}
+
+.apptSub {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: rgba(15, 23, 42, 0.6);
+}
+
+.apptDot {
+  margin: 0 0.35rem;
+  color: rgba(15, 23, 42, 0.35);
+}
+
+.activityList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 320px;
+  overflow: auto;
+  padding-right: 0.25rem;
+  scroll-behavior: smooth;
+}
+
+.activityRow {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.65rem 0.75rem;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.02);
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.activityRow:hover {
+  transform: translateY(-1px);
+  background: rgba(37, 99, 235, 0.05);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.06);
+}
+
+.activityEmpty {
+  padding: 0.9rem;
+  border-radius: 14px;
+  border: 1px dashed rgba(15, 23, 42, 0.18);
+  color: rgba(15, 23, 42, 0.55);
+  background: rgba(15, 23, 42, 0.01);
+}
+
+.activityIcon {
+  height: 10px;
+  width: 10px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.7);
+}
+
+.activityTitle {
+  font-weight: 800;
+}
+
+.activityDesc {
+  margin-top: 0.15rem;
+  color: rgba(15, 23, 42, 0.6);
+  font-size: 0.9rem;
+}
+
+.activityMeta {
+  font-size: 0.82rem;
+  color: rgba(15, 23, 42, 0.55);
+}
+
+.emptyState {
+  padding: 0.9rem;
+  border-radius: 14px;
+  border: 1px dashed rgba(15, 23, 42, 0.18);
+  color: rgba(15, 23, 42, 0.55);
+}
+
+@media (max-width: 1100px) {
+  .kpiGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+
+  .masonry2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .donutWrap {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .ymsContent {
+    padding: 0.75rem;
+    overflow-x: hidden;
+  }
+
+  .ymsPageHeader {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .ymsPageTitle {
+    font-size: 1rem;
+  }
+
+  .ymsPageSub {
+    font-size: 0.85rem;
+  }
+
+  /* Mobile KPI Grid - horizontal scroll */
+  .kpiGrid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.65rem;
+    overflow-x: auto;
+    padding: 0.25rem 0.25rem 0.5rem;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+  }
+
+  .kpiGrid > * {
+    flex: 0 0 auto;
+    width: 160px;
+    scroll-snap-align: start;
+  }
+
+  .dashStatCard {
+    padding: 0.7rem 0.7rem;
+    min-height: 70px;
+    border-radius: 12px;
+  }
+
+  .dashStatLabel {
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .dashStatValue {
+    font-size: 1.25rem;
+    margin-top: 0.25rem;
+  }
+
+  .dashStatSubtitle {
+    font-size: 0.7rem;
+    margin-top: 0.15rem;
+  }
+
+  .kpiGrid::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .kpiGrid::-webkit-scrollbar-thumb {
+    background: rgba(15, 23, 42, 0.2);
+    border-radius: 999px;
+  }
+
+  .kpiGrid::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.06);
+    border-radius: 999px;
+  }
+
+  /* Dashboard cards on mobile */
+  .dashCard {
+    border-radius: 12px;
+  }
+
+  .dashCardHeader {
+    padding: 0.875rem;
+  }
+
+  .dashCardTitle {
+    font-size: 0.95rem;
+  }
+
+  .dashCardDesc {
+    font-size: 0.82rem;
+  }
+
+  .dashCardBody {
+    padding: 0.75rem 0.875rem;
+  }
+
+  /* Table mobile responsiveness */
+  .tableWrap {
+    overflow-x: visible;
+    border-radius: 10px;
+  }
+
+  .tableHeader {
+    display: none;
+  }
+
+  .tableRow {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .tableRow:hover {
+    transform: none;
+  }
+
+  .tableRow > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 0.25rem 0;
+  }
+
+  .tableRow > div::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgba(15, 23, 42, 0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .tableRow > div > * {
+    max-width: 65%;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.9rem;
+  }
+
+  /* Appointment list mobile */
+  .apptList {
+    max-height: 280px;
+  }
+
+  .apptRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .apptTitle {
+    font-size: 0.9rem;
+  }
+
+  .apptSub {
+    font-size: 0.8rem;
+  }
+
+  /* Donut chart mobile */
+  .donutWrap {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  /* Bar chart mobile */
+  .barGrid {
+    gap: 0.5rem;
+  }
+
+  .barLabel {
+    font-size: 0.7rem;
+  }
+
+  .barValue {
+    font-size: 0.85rem;
+  }
+}
+/* Tablet-specific dashboard adjustments (641px - 1100px) */
+@media (min-width: 641px) and (max-width: 859px) {
+  .ymsContent {
+    padding: 1rem;
+  }
+
+  .dashCard {
+    border-radius: 14px;
+  }
+
+  .dashCardHeader {
+    padding: 0.9rem;
+  }
+
+  .dashCardBody {
+    padding: 0.85rem 0.9rem;
+  }
+
+  /* Better table handling on tablet */
+  .tableWrap {
+    overflow-x: auto;
+  }
+
+  .tableHeader,
+  .tableRow {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 0.5rem;
+    padding: 0.7rem 0.75rem;
+  }
+
+  .tableHeader {
+    font-size: 0.8rem;
+  }
+
+  .tableRow {
+    font-size: 0.88rem;
+  }
+
+  /* Appointment list on tablet */
+  .apptList {
+    max-height: 300px;
+  }
+
+  .apptRow {
+    padding: 0.7rem 0.75rem;
+  }
+
+  /* Donut chart on tablet */
+  .donutWrap {
+    grid-template-columns: 140px 1fr;
+    gap: 0.75rem;
+  }
+}
+
+@media (min-width: 860px) and (max-width: 1100px) {
+  .ymsContent {
+    padding: 1.1rem;
+  }
+
+  /* Grid2 is already 1 column here, adjust spacing */
+  .grid2 {
+    gap: 1rem;
+  }
+
+  .dashCard {
+    border-radius: 14px;
+  }
+
+  /* Better table handling */
+  .tableWrap {
+    overflow-x: auto;
+  }
+}
+
+/* Sidebar responsive behavior */
+@media (max-width: 860px) {
+  .ymsShell {
+    grid-template-columns: 1fr;
+  }
+
+  /* Show mobile menu button */
+  .ymsMobileMenuBtn {
+    display: flex;
+  }
+
+  /* Sidebar: hidden by default, slide in when open */
+  .ymsSidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 100;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: none;
+  }
+
+  .ymsSidebar.open {
+    transform: translateX(0);
+    box-shadow: 4px 0 24px rgba(15, 23, 42, 0.15);
+  }
+
+  /* Add overlay when mobile menu is open */
+  .ymsSidebar.open::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 240px;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.3);
+    z-index: -1;
+  }
+
+  .ymsTopbarLeft {
+    display: flex;
+    align-items: center;
+  }
+
+  .ymsTopbarTitle {
+    font-size: 0.9rem;
+  }
+
+  .ymsNavLabel {
+    font-size: 0.9rem;
+  }
+}
+
+/* ==================== HEADER/TOPBAR RESPONSIVE STYLES ==================== */
+
+/* Large Desktop (1440px and up) */
+@media (min-width: 1440px) {
+  .ymsTopbar {
+    height: 76px;
+    padding: 0 2rem;
+  }
+
+  .ymsTopbarTitle {
+    font-size: 1.25rem;
+  }
+
+  .ymsUserAvatar {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .ymsUserName {
+    font-size: 1rem;
+  }
+
+  .ymsUserRole {
+    font-size: 0.875rem;
+  }
+
+  .ymsLogout {
+    height: 42px;
+    padding: 0 1.25rem;
+    font-size: 1rem;
+  }
+}
+
+/* Desktop (1024px to 1439px) */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .ymsTopbar {
+    height: 72px;
+    padding: 0 1.75rem;
+  }
+
+  .ymsTopbarTitle {
+    font-size: 1.1rem;
+  }
+
+  .ymsUserAvatar {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Tablet (768px to 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ymsTopbar {
+    height: 68px;
+    padding: 0 1.25rem;
+  }
+
+  .ymsTopbarTitle {
+    font-size: 1rem;
+    max-width: 200px;
+  }
+
+  .ymsUser {
+    padding: 0.3rem 0.5rem;
+  }
+
+  .ymsUserAvatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ymsUserMeta {
+    display: flex;
+  }
+
+  .ymsLogout {
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Small Tablet / Large Phone (600px to 767px) */
+@media (min-width: 600px) and (max-width: 767px) {
+  .ymsTopbar {
+    height: 64px;
+    padding: 0 1rem;
+  }
+
+  .ymsTopbarTitle {
+    font-size: 0.95rem;
+    max-width: 180px;
+  }
+
+  .ymsUser {
+    padding: 0.25rem 0.5rem;
+    gap: 0.5rem;
+  }
+
+  .ymsUserAvatar {
+    width: 34px;
+    height: 34px;
+    font-size: 0.875rem;
+  }
+
+  .ymsUserName {
+    font-size: 0.875rem;
+  }
+
+  .ymsUserRole {
+    font-size: 0.75rem;
+  }
+
+  .ymsLogout {
+    height: 36px;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Phone (480px to 599px) */
+@media (min-width: 480px) and (max-width: 599px) {
+  .ymsTopbar {
+    height: 60px;
+    padding: 0 0.875rem;
+  }
+
+  .ymsMobileMenuBtn {
+    padding: 6px;
+    margin-right: 8px;
+  }
+
+  .ymsMobileMenuBtn svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .ymsTopbarTitle {
+    font-size: 0.9rem;
+    max-width: 150px;
+  }
+
+  .ymsUser {
+    padding: 0.25rem;
+    gap: 0.4rem;
+  }
+
+  .ymsUserAvatar {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8125rem;
+  }
+
+  .ymsUserName {
+    font-size: 0.8125rem;
+    max-width: 80px;
+  }
+
+  .ymsUserRole {
+    font-size: 0.7rem;
+  }
+
+  .ymsLogout {
+    height: 34px;
+    padding: 0 0.625rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Small Phone (below 480px) */
+@media (max-width: 479px) {
+  .ymsTopbar {
+    height: 56px;
+    padding: 0 0.75rem;
+  }
+
+  .ymsMobileMenuBtn {
+    padding: 6px;
+    margin-right: 6px;
+  }
+
+  .ymsMobileMenuBtn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .ymsTopbarTitle {
+    font-size: 0.8125rem;
+    max-width: 120px;
+  }
+
+  .ymsTopbarRight {
+    gap: 0.5rem;
+  }
+
+  .ymsUser {
+    padding: 0.2rem;
+    gap: 0.35rem;
+    background: transparent;
+  }
+
+  .ymsUserAvatar {
+    width: 30px;
+    height: 30px;
+    font-size: 0.75rem;
+  }
+
+  .ymsUserMeta {
+    max-width: 70px;
+  }
+
+  .ymsUserName {
+    font-size: 0.75rem;
+    max-width: 70px;
+  }
+
+  .ymsUserRole {
+    font-size: 0.65rem;
+  }
+
+  .ymsLogout {
+    height: 32px;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    border-radius: 10px;
+  }
+}
+
+/* Extra Small Phone (below 360px) */
+@media (max-width: 359px) {
+  .ymsTopbar {
+    height: 52px;
+    padding: 0 0.625rem;
+  }
+
+  .ymsMobileMenuBtn {
+    padding: 4px;
+    margin-right: 4px;
+  }
+
+  .ymsMobileMenuBtn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .ymsTopbarTitle {
+    font-size: 0.75rem;
+    max-width: 100px;
+  }
+
+  .ymsUserAvatar {
+    width: 28px;
+    height: 28px;
+    font-size: 0.6875rem;
+  }
+
+  .ymsUserMeta {
+    max-width: 60px;
+  }
+
+  .ymsUserName {
+    font-size: 0.6875rem;
+    max-width: 60px;
+  }
+
+  .ymsUserRole {
+    font-size: 0.6rem;
+  }
+
+  .ymsLogout {
+    height: 30px;
+    padding: 0 0.5rem;
+    font-size: 0.6875rem;
+  }
+}
+
+/* Foldable phones and very narrow screens (below 320px) */
+@media (max-width: 320px) {
+  .ymsTopbar {
+    height: 48px;
+    padding: 0 0.5rem;
+  }
+
+  .ymsTopbarTitle {
+    font-size: 0.7rem;
+    max-width: 80px;
+  }
+
+  .ymsUserMeta {
+    display: none;
+  }
+
+  .ymsUser {
+    padding: 0.15rem;
+  }
+
+  .ymsUserAvatar {
+    width: 26px;
+    height: 26px;
+    font-size: 0.625rem;
+  }
+
+  .ymsLogout {
+    height: 28px;
+    padding: 0 0.4rem;
+    font-size: 0.625rem;
+  }
+}
+
+/* Landscape mode optimization for mobile */
+@media (max-height: 600px) and (orientation: landscape) and (max-width: 860px) {
+  .ymsTopbar {
+    height: 52px;
+    padding: 0 0.75rem;
+  }
+
+  .ymsTopbarTitle {
+    font-size: 0.875rem;
+  }
+
+  .ymsUserAvatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .ymsUserName {
+    font-size: 0.8rem;
+  }
+
+  .ymsUserRole {
+    font-size: 0.7rem;
+  }
+
+  .ymsLogout {
+    height: 32px;
+  }
+}
+
+/* ================================ */
+/* ENHANCED ANIMATIONS & GLOW EFFECTS */
+/* ================================ */
+
+/* Card glow effect for hover */
+.cardGlow {
+  position: absolute;
+  inset: -1px;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.15) 0%,
+    rgba(37, 99, 235, 0.08) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+.dashStatCard:hover .cardGlow {
+  opacity: 1;
+}
+
+/* Enhanced card glow effect */
+.cardGlowEffect {
+  pointer-events: none;
+}
+
+/* Smooth number transitions */
+.dashStatValue {
+  transition: color 0.2s ease;
+}
+
+.dashStatCard:hover .dashStatValue {
+  color: #2563eb;
+}
+
+/* Chart glow effects */
+.donut circle {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.05));
+  transition: filter 0.3s ease;
+}
+
+.donut:hover circle[stroke-width] {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.08));
+}
+
+/* Bar chart glow */
+.barFill {
+  transition: filter 0.2s ease, transform 0.2s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08));
+}
+
+.barCol:hover .barFill {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12)) brightness(1.1);
+}
+
+/* Table row animations */
+.tableRow {
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Appointment list item animations */
+.apptRow {
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.apptRow:hover {
+  transform: translateX(4px);
+  border-color: rgba(37, 99, 235, 0.2);
+  background: rgba(37, 99, 235, 0.05);
+}
+
+/* Legend item hover effects */
+.legendRow {
+  transition: all 0.2s ease;
+  padding: 0.15rem 0.3rem;
+  border-radius: 6px;
+  margin: -0.15rem -0.3rem;
+}
+
+.legendRow:hover {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+/* KPI Grid enhanced animations */
+.kpiGrid {
+  perspective: 1000px;
+}
+
+.dashStatCard {
+  transform-style: preserve-3d;
+}
+
+/* Loading shimmer effect */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.loadingShimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Badge hover effects */
+.badge {
+  transition: all 0.2s ease;
+}
+
+.badge:hover {
+  transform: scale(1.05);
+}
+
+/* Yard map placeholder animation */
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.yardMapSvg {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+/* Dashboard Yard Map Container - Responsive */
+.dashboardYardMapContainer {
+  width: 100%;
+  min-height: 600px;
+  max-height: 800px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+/* Desktop (1200px and up) */
+@media (min-width: 1200px) {
+  .dashboardYardMapContainer {
+    min-height: 680px;
+    max-height: 880px;
+  }
+}
+
+/* Large Desktop (1440px and up) */
+@media (min-width: 1440px) {
+  .dashboardYardMapContainer {
+    min-height: 720px;
+    max-height: 920px;
+  }
+}
+
+/* Tablet landscape (860px - 1199px) */
+@media (min-width: 860px) and (max-width: 1199px) {
+  .dashboardYardMapContainer {
+    min-height: 620px;
+    max-height: 820px;
+  }
+}
+
+/* Tablet portrait (640px - 859px) */
+@media (min-width: 640px) and (max-width: 859px) {
+  .dashboardYardMapContainer {
+    min-height: 580px;
+    max-height: 780px;
+  }
+}
+
+/* Mobile (below 640px) */
+@media (max-width: 639px) {
+  .dashboardYardMapContainer {
+    min-height: 360px;
+    max-height: 460px;
+  }
+}
+
+/* Small Mobile (below 480px) */
+@media (max-width: 479px) {
+  .dashboardYardMapContainer {
+    min-height: 340px;
+    max-height: 440px;
+  }
+}
+
+/* Extra Small Mobile (below 380px) */
+@media (max-width: 379px) {
+  .dashboardYardMapContainer {
+    min-height: 320px;
+    max-height: 420px;
+  }
+}

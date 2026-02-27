@@ -1,0 +1,1640 @@
+/**
+ * Vehicles Page Styles
+ * This file contains all styling for the Vehicles management page including:
+ * - Header actions and filters
+ * - Table layouts and responsive design
+ * - Modal dialogs and forms
+ * - Interactive elements and animations
+
+/* ================================ */
+/* HEADER ACTIONS AND FILTERS       */
+/* ================================ */
+
+.vehHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 860px) {
+  .vehHeaderActions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .vehFilters {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .vehHeaderActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vehHeaderActions .vehBtn {
+    width: 100%;
+  }
+
+  .vehFilters {
+    width: 100%;
+  }
+
+  .vehFilters .vehSelect {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .vehTableHeader,
+  .vehTableRow {
+    padding: 0.6rem 0.6rem;
+    gap: 0.6rem;
+  }
+
+  .vehActionIcon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .vehIconBtn {
+    height: 32px;
+    width: 32px;
+    border-radius: 10px;
+  }
+}
+
+.vehFilters {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.vehHeaderActions .vehBtn {
+  white-space: nowrap;
+}
+
+/* ================================ */
+/* BUTTON COMPONENTS                */
+/* ================================ */
+
+.vehBtn {
+  height: 38px;
+  padding: 0 0.9rem;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  cursor: pointer;
+  color: rgba(15, 23, 42, 0.8);
+  font-weight: 700;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.vehBtn:hover {
+  background: rgba(15, 23, 42, 0.03);
+  transform: translateY(-1px);
+}
+
+.vehBtn:active {
+  transform: translateY(0px);
+}
+
+.vehBtn:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.25);
+  outline-offset: 2px;
+}
+
+.vehBtnPrimary {
+  border-color: rgba(37, 99, 235, 0.35);
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.vehBtnPrimary:hover {
+  background: #1d4ed8;
+}
+
+.vehBtnDanger {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.1);
+  color: #b91c1c;
+}
+
+.vehBtnDanger:hover {
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.vehBtnIcon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.vehBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ================================ */
+/* FORM CONTROLS                     */
+/* ================================ */
+
+.vehSelect {
+  height: 38px;
+  padding: 0 0.7rem;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  color: rgba(15, 23, 42, 0.8);
+  font-weight: 700;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.vehSelectSmall {
+  height: 40px;
+}
+
+.vehSelect:focus {
+  outline: none;
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* ================================ */
+/* SEARCH INPUT                      */
+/* ================================ */
+
+.vehSearchWrap {
+  position: relative;
+  flex: 1;
+  min-width: 260px;
+  display: flex;
+  align-items: center;
+}
+
+.vehSearchIcon {
+  position: absolute;
+  left: 0.75rem;
+  color: rgba(15, 23, 42, 0.45);
+  pointer-events: none;
+}
+
+.vehSearch {
+  width: 100%;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  padding: 0 2.25rem 0 2.2rem;
+  background: #ffffff;
+  outline: none;
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  color: rgba(15, 23, 42, 0.82);
+  font-weight: 700;
+}
+
+.vehSearch::placeholder {
+  color: rgba(15, 23, 42, 0.45);
+  font-weight: 650;
+}
+
+.vehSearch:focus {
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12), 0 4px 12px rgba(37, 99, 235, 0.1);
+  transform: translateY(-1px);
+}
+
+.vehSearchClear {
+  position: absolute;
+  right: 0.55rem;
+  height: 28px;
+  width: 28px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  cursor: pointer;
+  color: rgba(15, 23, 42, 0.6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 140ms ease, background 140ms ease;
+}
+
+.vehSearchClear:hover {
+  background: rgba(15, 23, 42, 0.03);
+  transform: translateY(-1px);
+}
+
+/* ================================ */
+/* TABLE LAYOUTS                     */
+/* ================================ */
+
+.vehLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 520px);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+@media (max-width: 1280px) {
+  .vehLayout {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 440px);
+  }
+}
+
+.vehLayout > .dashCard {
+  min-width: 0;
+}
+
+.vehLayout .dashCard {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.vehLayout .dashCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 50px rgba(15, 23, 42, 0.08);
+}
+
+.vehDetails {
+  position: sticky;
+  top: 92px;
+  align-self: start;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  animation: vehPanelIn 180ms ease;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 120px);
+}
+
+@keyframes vehPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vehDetailsHeader {
+  padding: 0.85rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.02);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.vehDetailsScroll {
+  flex: 1;
+  overflow: auto;
+  padding: 0.75rem;
+}
+
+.vehSideStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.vehCardHeaderActions {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.vehDetailsTitle {
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.9);
+}
+
+.vehDetailsBody {
+  padding: 0.9rem;
+}
+
+.vehSideDivider {
+  height: 1px;
+  background: rgba(15, 23, 42, 0.08);
+  margin: 1rem 0;
+}
+
+.vehDriverSectionTitle {
+  font-weight: 950;
+  color: rgba(15, 23, 42, 0.9);
+  margin-bottom: 0.75rem;
+}
+
+.vehDetailsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.vehDetailsField {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 0.65rem 0.75rem;
+  background: rgba(15, 23, 42, 0.02);
+}
+
+.vehDetailsLabel {
+  font-size: 0.8rem;
+  color: rgba(15, 23, 42, 0.6);
+  font-weight: 800;
+}
+
+.vehDetailsValue {
+  margin-top: 0.25rem;
+  font-weight: 850;
+  color: rgba(15, 23, 42, 0.86);
+  overflow-wrap: anywhere;
+}
+
+.vehDetailsEmpty {
+  padding: 0.9rem;
+  color: rgba(15, 23, 42, 0.6);
+  font-weight: 700;
+}
+
+.vehDetailsFooter {
+  margin-top: 0.9rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.vehTable {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  animation: vehTableIn 160ms ease;
+  position: relative;
+  overflow-x: auto;
+  width: 100%;
+  background: #ffffff;
+}
+
+.vehTableHeader {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.03) 0%, rgba(15, 23, 42, 0.05) 100%);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.65);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.vehTableCols {
+  grid-template-columns: 48px 1.3fr 0.9fr 0.9fr 1.2fr 1fr auto;
+}
+
+.vehTableColsNew {
+  grid-template-columns: 1.3fr 1fr 1.1fr auto;
+}
+
+.vehTableColsVehicles {
+  grid-template-columns: 120px 140px 120px minmax(180px, 1.5fr) 130px minmax(140px, 1.2fr);
+}
+
+/* Table header and row styling */
+.vehTableHeader,
+.vehTableRow {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem 0.75rem;
+  align-items: center;
+}
+
+.vehTableHeader > div,
+.vehTableRow > div {
+  min-width: 0;
+}
+
+.vehTableHeader {
+  background: rgba(15, 23, 42, 0.04);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.65);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.vehActionsHeader {
+  text-align: right;
+}
+
+.vehTableHeader .vehActionsHeader,
+.vehTableRow .vehRowActions {
+  justify-self: end;
+}
+
+/* Table row interactions and states */
+.vehTableRow {
+  background: #ffffff;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  font-size: 0.92rem;
+  text-align: left;
+  cursor: pointer;
+  min-height: 64px;
+  transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: vehRowIn 160ms ease backwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.vehTableRow::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: rgba(37, 99, 235, 0.9);
+  transform: scaleY(0);
+  transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vehTableRow:hover::before {
+  transform: scaleY(1);
+}
+
+.vehTableRow.selected {
+  background: rgba(37, 99, 235, 0.06);
+  box-shadow: inset 3px 0 0 rgba(37, 99, 235, 0.9);
+  animation: vehRowSelected 200ms ease;
+}
+
+.vehTableRow.selected::before {
+  transform: scaleY(1);
+}
+
+@keyframes vehRowSelected {
+  0% {
+    background: rgba(37, 99, 235, 0.02);
+    box-shadow: inset 0 0 0 rgba(37, 99, 235, 0);
+  }
+  100% {
+    background: rgba(37, 99, 235, 0.06);
+    box-shadow: inset 3px 0 0 rgba(37, 99, 235, 0.9);
+  }
+}
+
+.vehTableRow:hover {
+  background: rgba(37, 99, 235, 0.03);
+  transform: translateX(4px);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.vehTableRow:focus-within {
+  background: rgba(37, 99, 235, 0.04);
+}
+
+.vehRowActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+@keyframes vehRowIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Table entry animation */
+@keyframes vehTableIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced motion support for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .vehTable {
+    animation: none;
+  }
+
+  .vehBtn,
+  .vehActionIcon,
+  .vehTableRow,
+  .vehMenu {
+    transition: none;
+  }
+
+  .vehTableRow {
+    animation: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .vehHeaderActions {
+    width: 100%;
+  }
+
+  .vehFilters {
+    width: 100%;
+  }
+
+  .vehSearchWrap {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* ================================ */
+/* TABLE CELL CONTENT               */
+/* ================================ */
+
+.vehCellText {
+  color: rgba(15, 23, 42, 0.82);
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vehCellMuted {
+  color: rgba(15, 23, 42, 0.5);
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vehStrong {
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.9);
+  letter-spacing: 0.2px;
+}
+
+.vehDriverName {
+  font-weight: 750;
+  color: rgba(15, 23, 42, 0.82);
+}
+
+.vehNotAssigned {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px dashed rgba(15, 23, 42, 0.18);
+  background: rgba(15, 23, 42, 0.03);
+  color: rgba(15, 23, 42, 0.5);
+  font-size: 0.78rem;
+  font-weight: 750;
+  transition: all 160ms ease;
+}
+
+.vehTableRow:hover .vehNotAssigned {
+  border-color: rgba(239, 68, 68, 0.3);
+  background: rgba(239, 68, 68, 0.04);
+  color: rgba(185, 28, 28, 0.7);
+}
+
+.vehTypeCell {
+  color: rgba(15, 23, 42, 0.78);
+  font-weight: 750;
+}
+
+/* ================================ */
+/* ACTION ICONS AND BUTTONS         */
+/* ================================ */
+
+.vehActionIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(15, 23, 42, 0.02);
+  color: rgba(15, 23, 42, 0.65);
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.vehActionIcon:hover {
+  background: rgba(15, 23, 42, 0.04);
+  transform: translateY(-1px);
+}
+
+.vehActionIcon:active {
+  transform: translateY(0px);
+}
+
+.vehActionPrimary {
+  border-color: rgba(37, 99, 235, 0.28);
+  background: rgba(37, 99, 235, 0.08);
+  color: rgba(37, 99, 235, 0.95);
+}
+
+.vehActionDanger {
+  border-color: rgba(239, 68, 68, 0.25);
+  background: rgba(239, 68, 68, 0.08);
+  color: rgba(185, 28, 28, 0.95);
+}
+
+.vehActionDanger:hover {
+  background: rgba(239, 68, 68, 0.12);
+}
+
+/* Driver details card */
+.vehDriverCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  animation: vehFadeIn 180ms ease;
+}
+
+.vehDriverHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.vehDriverAvatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  color: rgba(37, 99, 235, 0.95);
+  font-weight: 950;
+}
+
+.vehDriverHeaderText {
+  flex: 1;
+  min-width: 0;
+}
+
+.vehDriverFullName {
+  font-weight: 950;
+  color: rgba(15, 23, 42, 0.9);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vehDriverMeta {
+  margin-top: 0.15rem;
+  color: rgba(15, 23, 42, 0.55);
+  font-weight: 750;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vehDriverStatus {
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  background: rgba(15, 23, 42, 0.03);
+  color: rgba(15, 23, 42, 0.75);
+  font-weight: 850;
+  font-size: 0.82rem;
+}
+
+.vehDriverStatus.verified {
+  border-color: rgba(16, 185, 129, 0.28);
+  background: rgba(16, 185, 129, 0.12);
+  color: rgba(5, 150, 105, 1);
+}
+
+.vehApptsTitle {
+  margin-top: 0.95rem;
+  font-weight: 950;
+  color: rgba(15, 23, 42, 0.9);
+}
+
+.vehApptsError {
+  margin-top: 0.5rem;
+  color: #b91c1c;
+  font-weight: 750;
+}
+
+.vehApptsList {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.vehApptItem {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 0.65rem 0.75rem;
+  background: rgba(15, 23, 42, 0.02);
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.vehApptItem:hover {
+  background: rgba(37, 99, 235, 0.03);
+  transform: translateY(-1px);
+}
+
+.vehApptTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.vehApptCode {
+  font-weight: 950;
+  color: rgba(15, 23, 42, 0.9);
+}
+
+.vehApptStatus {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  background: rgba(37, 99, 235, 0.08);
+  color: rgba(37, 99, 235, 0.95);
+  font-weight: 850;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.vehApptStatus.done {
+  border-color: rgba(16, 185, 129, 0.28);
+  background: rgba(16, 185, 129, 0.12);
+  color: rgba(5, 150, 105, 1);
+}
+
+.vehApptStatus.missed {
+  border-color: rgba(239, 68, 68, 0.28);
+  background: rgba(239, 68, 68, 0.12);
+  color: rgba(185, 28, 28, 0.95);
+}
+
+.vehApptMeta {
+  margin-top: 0.25rem;
+  color: rgba(15, 23, 42, 0.62);
+  font-weight: 750;
+  font-size: 0.86rem;
+}
+
+.vehDriverGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.vehDriverField {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 0.65rem 0.75rem;
+  background: rgba(15, 23, 42, 0.02);
+}
+
+.vehDriverLabel {
+  font-size: 0.8rem;
+  color: rgba(15, 23, 42, 0.6);
+  font-weight: 800;
+}
+
+.vehDriverValue {
+  margin-top: 0.25rem;
+  font-weight: 850;
+  color: rgba(15, 23, 42, 0.86);
+  overflow-wrap: anywhere;
+}
+
+@keyframes vehFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* DROPDOWN MENUS                    */
+
+
+.vehMenuWrap {
+  position: relative;
+}
+
+.vehMenuBtn {
+  height: 34px;
+  width: 34px;
+  border-radius: 10px;
+}
+
+.vehMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 190px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 18px 60px rgba(15, 23, 42, 0.18);
+  padding: 0.35rem;
+  z-index: 30;
+  transform-origin: top right;
+  animation: vehMenuIn 120ms ease;
+}
+
+.vehMenuFixed {
+  position: fixed;
+  right: auto;
+  top: auto;
+  min-width: 210px;
+  z-index: 9999;
+}
+
+.vehMenuItem {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  padding: 0.6rem 0.65rem;
+  border-radius: 12px;
+  cursor: pointer;
+  color: rgba(15, 23, 42, 0.78);
+  font-weight: 800;
+  transition: background 140ms ease, transform 140ms ease;
+}
+
+.vehMenuItem:hover {
+  background: rgba(15, 23, 42, 0.04);
+  transform: translateX(1px);
+}
+
+.vehMenuItem.danger {
+  color: #b91c1c;
+}
+
+@keyframes vehMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ================================ */
+/* MODAL DIALOGS                     */
+/* ================================ */
+
+.vehModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 50;
+  animation: vehOverlayIn 140ms ease;
+}
+
+.vehModal {
+  width: min(1040px, 100%);
+  max-height: calc(100vh - 2.5rem);
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: vehModalIn 160ms ease;
+}
+
+@keyframes vehOverlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vehModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Modal header, body, and actions */
+.vehModalHeader {
+  padding: 1.05rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.vehModalTitle {
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.9);
+  font-size: 1.05rem;
+}
+
+.vehIconBtn {
+  height: 38px;
+  width: 38px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  cursor: pointer;
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.7);
+}
+
+.vehIconBtn:hover {
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.vehIconBtn:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.25);
+  outline-offset: 2px;
+}
+
+.vehModalBody {
+  padding: 1.25rem;
+  overflow: auto;
+}
+
+
+/* FORM COMPONENTS                   */
+
+
+.vehForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem 1rem;
+}
+
+.vehModalGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.vehModalActions {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.vehConfirmText {
+  color: rgba(15, 23, 42, 0.75);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.vehField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.vehLabel {
+  font-size: 0.9rem;
+  color: rgba(15, 23, 42, 0.6);
+  font-weight: 800;
+}
+
+.vehInput {
+  height: 44px;
+  padding: 0 0.85rem;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  color: rgba(15, 23, 42, 0.8);
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.vehInput:focus {
+  outline: none;
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.vehViewGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.vehViewField {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 0.65rem 0.75rem;
+  background: rgba(15, 23, 42, 0.02);
+}
+
+.vehViewLabel {
+  font-size: 0.8rem;
+  color: rgba(15, 23, 42, 0.6);
+  font-weight: 800;
+}
+
+.vehViewValue {
+  margin-top: 0.25rem;
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.85);
+}
+
+/* ================================ */
+/* EMPTY STATES AND NOTIFICATIONS    */
+/* ================================ */
+
+.vehEmptyState {
+  padding: 2rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.015) 0%, rgba(15, 23, 42, 0.025) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: vehFadeIn 300ms ease;
+}
+
+.vehEmptyIcon {
+  color: rgba(15, 23, 42, 0.25);
+  margin-bottom: 1rem;
+  animation: vehBounce 2s ease infinite;
+}
+
+.vehEmptyTitle {
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.78);
+  font-size: 1.05rem;
+}
+
+.vehEmptySub {
+  margin-top: 0.5rem;
+  color: rgba(15, 23, 42, 0.55);
+  font-weight: 650;
+}
+
+
+/* RESPONSIVE DESIGN                 */
+
+
+@media (max-width: 1100px) {
+  /* Switch to single column layout */
+  .vehLayout {
+    grid-template-columns: 1fr;
+  }
+
+  /* Make details panel non-sticky on mobile */
+  .vehDetails {
+    position: static;
+    top: auto;
+    max-height: none;
+  }
+
+  .vehDetailsScroll {
+    overflow: visible;
+    padding: 0.75rem;
+  }
+
+  .vehDetailsGrid {
+    grid-template-columns: 1fr;
+  }
+
+
+  /* Switch modals to single column */
+  .vehModalGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .vehForm {
+    grid-template-columns: 1fr;
+  }
+
+  .vehViewGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .vehSpan2 {
+    grid-column: auto;
+  }
+
+  .vehTableHeader.vehTableColsVehicles,
+  .vehTableRow.vehTableColsVehicles {
+    min-width: 860px;
+  }
+
+  .vehDriverGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .vehTableHeader.vehTableColsVehicles,
+  .vehTableRow.vehTableColsVehicles {
+    min-width: 860px;
+  }
+
+  /* Keep all columns visible, allow horizontal scroll */
+  .vehTableHeader.vehTableColsVehicles > :nth-child(3),
+  .vehTableRow.vehTableColsVehicles > :nth-child(3) {
+    display: block;
+  }
+}
+
+@media (max-width: 700px) {
+  .vehTableHeader.vehTableColsVehicles,
+  .vehTableRow.vehTableColsVehicles {
+    min-width: 860px;
+  }
+
+  /* Keep Type column visible, allow horizontal scroll */
+  .vehTableHeader.vehTableColsVehicles > :nth-child(5),
+  .vehTableRow.vehTableColsVehicles > :nth-child(5) {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .vehTable {
+    overflow-x: visible;
+  }
+
+  .vehTableHeader {
+    display: none;
+  }
+
+  .vehTableRow.vehTableColsVehicles {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 0.85rem 0.85rem;
+    min-width: 0;
+  }
+
+  .vehTableRow:hover {
+    transform: none;
+  }
+
+  .vehTableRow.vehTableColsVehicles > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .vehTableRow.vehTableColsVehicles > div::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-size: 0.78rem;
+    font-weight: 850;
+    color: rgba(15, 23, 42, 0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .vehTableRow.vehTableColsVehicles > div > * {
+    max-width: 72%;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .vehTableRow.vehTableColsVehicles > div[data-label="Assigned Driver"] {
+    align-items: flex-start;
+  }
+
+  .vehTableRow.vehTableColsVehicles > div[data-label="Assigned Driver"] > * {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    max-width: 72%;
+    word-break: break-word;
+  }
+}
+
+/* Only hide columns on very small screens (mobile) */
+@media (max-width: 480px) {
+  .vehTableHeader.vehTableColsVehicles > :nth-child(3),
+  .vehTableRow.vehTableColsVehicles > :nth-child(3) {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .vehTableHeader.vehTableColsVehicles > :nth-child(5),
+  .vehTableRow.vehTableColsVehicles > :nth-child(5) {
+    display: none;
+  }
+}
+
+/* ================================ */
+/* ANIMATED CARDS & ENHANCEMENTS    */
+/* ================================ */
+
+.vehAnimatedCard {
+  animation: vehCardIn 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes vehCardIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.vehDetailsField {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 0.65rem 0.75rem;
+  background: rgba(15, 23, 42, 0.02);
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.vehDetailsField:hover {
+  border-color: rgba(37, 99, 235, 0.15);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.vehTypeBadge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  color: rgba(37, 99, 235, 0.95);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.vehUnassignedBadge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px dashed rgba(15, 23, 42, 0.2);
+  color: rgba(15, 23, 42, 0.5);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* ================================ */
+/* LOADING STATES                   */
+/* ================================ */
+
+.vehLoadingState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  color: rgba(15, 23, 42, 0.6);
+  font-weight: 700;
+}
+
+.vehLoadingSpinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(15, 23, 42, 0.1);
+  border-top-color: rgba(37, 99, 235, 0.8);
+  border-radius: 50%;
+  animation: vehSpin 1s linear infinite;
+}
+
+@keyframes vehSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ================================ */
+/* ENHANCED EMPTY STATES            */
+/* ================================ */
+
+.vehNoDriverState,
+.vehNoApptsState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  animation: vehFadeIn 200ms ease;
+}
+
+.vehNoDriverIcon,
+.vehNoApptsIcon {
+  color: rgba(15, 23, 42, 0.25);
+  margin-bottom: 0.75rem;
+}
+
+.vehNoDriverText,
+.vehNoApptsText {
+  color: rgba(15, 23, 42, 0.55);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.vehNoDriverState .vehBtnPrimary {
+  animation: vehFadeIn 300ms ease 100ms backwards;
+}
+
+/* ================================ */
+/* APPOINTMENT ITEM ANIMATIONS      */
+/* ================================ */
+
+.vehApptItem {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 0.65rem 0.75rem;
+  background: rgba(15, 23, 42, 0.02);
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  animation: vehApptIn 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.vehApptItem:hover {
+  background: rgba(37, 99, 235, 0.03);
+  transform: translateY(-1px);
+  border-color: rgba(37, 99, 235, 0.12);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.05);
+}
+
+@keyframes vehApptIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================ */
+/* DASHBOARD CARD HOVER EFFECTS     */
+/* ================================ */
+
+.vehSideStack .dashCard {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.vehSideStack .dashCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* ================================ */
+/* SELECT VEHICLE PROMPT STATE      */
+/* ================================ */
+
+.vehSelectPrompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  animation: vehFadeIn 300ms ease;
+}
+
+.vehSelectPromptIcon {
+  color: rgba(37, 99, 235, 0.3);
+  margin-bottom: 1rem;
+  animation: vehBounce 2s ease infinite;
+}
+
+.vehSelectPromptText {
+  color: rgba(15, 23, 42, 0.7);
+  font-weight: 800;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.vehSelectPromptSub {
+  color: rgba(15, 23, 42, 0.45);
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+
+@keyframes vehBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ================================ */
+/* SKELETON LOADING STATES          */
+/* ================================ */
+
+.vehSkeletonContainer {
+  padding: 0.5rem 0;
+}
+
+.vehSkeletonRow {
+  display: grid;
+  grid-template-columns: 120px 140px 120px minmax(180px, 1.5fr) 130px minmax(140px, 1.2fr);
+  gap: 0.75rem;
+  padding: 0.85rem 0.75rem;
+  align-items: center;
+  animation: vehSkeletonIn 300ms ease backwards;
+}
+
+.vehSkeletonCell {
+  height: 16px;
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.06) 25%, rgba(15, 23, 42, 0.1) 50%, rgba(15, 23, 42, 0.06) 75%);
+  background-size: 200% 100%;
+  border-radius: 6px;
+  animation: vehSkeletonShimmer 1.5s ease-in-out infinite;
+}
+
+.vehSkeletonId { width: 80px; }
+.vehSkeletonPlate { width: 100px; }
+.vehSkeletonTrailer { width: 70px; }
+.vehSkeletonCarrier { width: 90px; }
+.vehSkeletonType { width: 80px; }
+.vehSkeletonDriver { width: 100px; }
+
+@keyframes vehSkeletonIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vehSkeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ================================ */
+/* VEHICLE TYPE BADGE COLORS        */
+/* ================================ */
+
+.vehTypeBadge {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.8rem;
+  transition: all 160ms ease;
+}
+
+.vehTypeContainerTruck {
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  color: rgba(37, 99, 235, 0.95);
+}
+
+.vehTypeFlatbedTruck {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  color: rgba(180, 83, 9, 0.95);
+}
+
+.vehTypeReeferTruck {
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  color: rgba(8, 145, 178, 0.95);
+}
+
+.vehTypeTankerTruck {
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  color: rgba(124, 58, 237, 0.95);
+}
+
+.vehTypeBoxTruck {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  color: rgba(5, 150, 105, 0.95);
+}
+
+/* Hover effect for type badges in table */
+.vehTableRow:hover .vehTypeBadge {
+  transform: scale(1.05);
+}
+
+/* ================================ */
+/* DETAILS PANEL GLASSMORPHISM      */
+/* ================================ */
+
+.vehDetails {
+  position: sticky;
+  top: 92px;
+  align-self: start;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 40px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+  animation: vehPanelIn 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 120px);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease;
+}
+
+.vehDetails:hover {
+  box-shadow: 0 12px 50px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.vehDetailsHeader {
+  padding: 1rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  backdrop-filter: blur(8px);
+}
+
+@keyframes vehPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ================================ */
+/* DASHBOARD CARD ENHANCEMENTS      */
+/* ================================ */
+
+.vehSideStack .dashCard {
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vehSideStack .dashCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.1);
+  border-color: rgba(15, 23, 42, 0.1);
+}

@@ -1,0 +1,441 @@
+ .reportsPage {
+  max-width: 1400px;
+  width: 100%;
+ }
+ 
+ .reportsGenerated {
+  margin-top: 0.25rem;
+  color: rgba(15, 23, 42, 0.6);
+  font-size: 0.9rem;
+ }
+ 
+ .reportsTabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.65rem;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  box-shadow: 0 16px 50px rgba(15, 23, 42, 0.06);
+ }
+
+ .reportsModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 9999;
+ }
+
+ .reportsModal {
+  width: min(1100px, 100%);
+  height: min(86vh, 900px);
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 30px 90px rgba(15, 23, 42, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+ }
+
+ .reportsModalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+ }
+
+ .reportsModalTitle {
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.85);
+ }
+
+ .reportsModalActions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+ }
+
+ .reportsModalBody {
+  flex: 1;
+  min-height: 0;
+  background: rgba(15, 23, 42, 0.03);
+ }
+
+ .reportsModalFrame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #ffffff;
+ }
+ 
+ .reportsTab {
+  height: 34px;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(15, 23, 42, 0.02);
+  color: rgba(15, 23, 42, 0.75);
+  font-weight: 800;
+  cursor: pointer;
+ }
+ 
+ .reportsTab:hover {
+  background: rgba(15, 23, 42, 0.04);
+ }
+ 
+ .reportsTab.active {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.25);
+  color: #1d4ed8;
+ }
+ 
+ .reportsToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+ }
+ 
+ .reportsToolbarLeft,
+ .reportsToolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+ }
+ 
+ .reportsSelect,
+ .reportsInput {
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  padding: 0 0.75rem;
+  outline: none;
+  background: #ffffff;
+  max-width: 100%;
+ }
+ 
+ .reportsInput:focus,
+ .reportsSelect:focus {
+  border-color: rgba(37, 99, 235, 0.55);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+ }
+ 
+ .reportsBtn {
+  height: 38px;
+  padding: 0 0.9rem;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  cursor: pointer;
+  color: rgba(15, 23, 42, 0.8);
+  font-weight: 800;
+ }
+ 
+ .reportsBtn:hover {
+  background: rgba(15, 23, 42, 0.03);
+ }
+ 
+ .reportsBtn.primary {
+  border-color: rgba(37, 99, 235, 0.35);
+  background: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+ }
+ 
+ .reportsBtn.primary:hover {
+  background: rgba(37, 99, 235, 0.14);
+ }
+ 
+ .reportsBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+ }
+ 
+ .reportsGrid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 0.85rem;
+  align-items: start;
+ }
+
+ .reportsSnapshotGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+ }
+
+ .reportsSnapshotLeft,
+ .reportsSnapshotRight {
+  min-width: 0;
+ }
+
+ .reportsStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+ }
+
+ .reportsSubGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0.75rem;
+ }
+
+ .reportsSubCard {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+ }
+
+ .reportsSubHeader {
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  background: rgba(15, 23, 42, 0.02);
+ }
+
+ .reportsSubTitle {
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.8);
+ }
+ 
+ .reportsTableWrap {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+ }
+
+ .reportsPager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  background: rgba(15, 23, 42, 0.015);
+ }
+
+ .reportsPagerBtn {
+  height: 32px;
+  padding: 0 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  cursor: pointer;
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.8);
+ }
+
+ .reportsPagerBtn:hover {
+  background: rgba(15, 23, 42, 0.03);
+ }
+
+ .reportsPagerBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+ }
+
+ .reportsPagerMeta {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.65);
+ }
+ 
+ .reportsTableHeader,
+ .reportsTableRow {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  align-items: center;
+ }
+ 
+ .reportsTableHeader {
+  background: rgba(15, 23, 42, 0.03);
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.65);
+ }
+ 
+ .reportsTableRow {
+  background: #ffffff;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  font-size: 0.92rem;
+  transition:
+    background 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+ }
+ 
+ .reportsTableRow:hover {
+  background: rgba(37, 99, 235, 0.05);
+  transform: translateX(2px);
+ }
+ 
+ .reportsStrong {
+  font-weight: 900;
+ }
+ 
+ .reportsEmpty {
+  padding: 0.9rem;
+  color: rgba(15, 23, 42, 0.55);
+ }
+ 
+ .reportsHint {
+  padding: 0.75rem;
+  color: rgba(15, 23, 42, 0.65);
+ }
+ 
+ .reportsPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  border: 1px solid transparent;
+ }
+ 
+ .reportsPill.avail {
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.25);
+  color: #15803d;
+ }
+ 
+ .reportsPill.occ {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.25);
+  color: #b45309;
+ }
+ 
+ .reportsColsCheckedIn {
+  grid-template-columns: 1.2fr 1fr 1.1fr 0.9fr 0.9fr 1.1fr;
+ }
+ 
+ .reportsColsSlots {
+  grid-template-columns: 0.9fr 0.9fr 1.2fr;
+ }
+ 
+ .reportsColsDocks {
+  grid-template-columns: 0.9fr 0.9fr 1fr 1fr 0.9fr;
+ }
+ 
+ .reportsColsUsers {
+  grid-template-columns: 1.2fr 1fr 1fr 0.9fr 0.6fr 0.8fr;
+ }
+ 
+ .reportsColsVehicles {
+  grid-template-columns: 0.9fr 0.9fr 0.9fr 1fr 1fr;
+ }
+ 
+ .reportsColsAppointments {
+  grid-template-columns: 1.1fr 0.9fr 1fr 0.9fr 0.9fr 0.9fr;
+ }
+
+ .reportsColsActivity {
+  grid-template-columns: 0.9fr 0.8fr 0.9fr 0.7fr 1.5fr 0.5fr;
+ }
+
+ .reportsRowAnimated {
+  transition: transform 160ms ease, background-color 160ms ease;
+ }
+
+ .reportsRowAnimated:hover {
+  transform: translateY(-1px);
+ }
+
+ .reportsColsApptLite {
+  grid-template-columns: 1fr 0.9fr 1fr 0.9fr 0.9fr;
+ }
+ 
+ @media (max-width: 1100px) {
+  .reportsGrid2 {
+    grid-template-columns: 1fr;
+  }
+
+  .reportsSnapshotGrid {
+    grid-template-columns: 1fr;
+  }
+ }
+
+ @media (max-width: 720px) {
+  .reportsToolbar {
+    gap: 0.6rem;
+  }
+
+  .reportsToolbarLeft,
+  .reportsToolbarRight {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .reportsInput {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .reportsModalOverlay {
+    padding: 0.6rem;
+  }
+
+  .reportsModal {
+    height: 92vh;
+  }
+ }
+
+ @media (max-width: 640px) {
+  .reportsTableWrap {
+    overflow-x: visible;
+  }
+
+  .reportsTableHeader {
+    display: none;
+  }
+
+  .reportsTableRow {
+    grid-template-columns: 1fr !important;
+    gap: 0.5rem;
+    padding: 0.85rem 0.85rem;
+  }
+
+  .reportsTableRow:hover {
+    transform: none;
+  }
+
+  .reportsTableRow > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .reportsTableRow > div::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: rgba(15, 23, 42, 0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .reportsTableRow > div > * {
+    max-width: 65%;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+ }

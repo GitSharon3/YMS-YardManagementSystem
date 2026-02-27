@@ -1,0 +1,1634 @@
+.dockMgmtPage .dockKpiGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.dockTopRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+  align-items: stretch;
+}
+
+/* Compact KPI cards only for Dock Management */
+.dockMgmtPage .dashStatCard {
+  padding: 0.75rem 0.85rem;
+  min-height: 74px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.dockMgmtPage .dashStatLabel {
+  font-size: 0.82rem;
+}
+
+.dockMgmtPage .dashStatValue {
+  font-size: 1.35rem;
+  margin-top: 0.25rem;
+}
+
+.dockMgmtPage .dashStatSubtitle {
+  font-size: 0.78rem;
+}
+
+.dockMgmtHeaderActions {
+  display: flex;
+  gap: 10px;
+}
+
+.dockMgmtMainGrid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.dockRightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Donut responsiveness within Dock Management */
+.dockMgmtPage .donutWrap {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.dockMgmtPage .donut {
+  max-width: 100%;
+  height: auto;
+}
+
+.dockMgmtPage .donutLegend {
+  width: 100%;
+}
+
+.dockMgmtPage .legendRow {
+  grid-template-columns: 14px 1fr auto;
+  font-size: 0.85rem;
+}
+
+.dockMgmtPage .legendLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dockTableWrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dockGridRowClickable {
+  cursor: pointer;
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dockGridRowClickable:hover {
+  background: rgba(37, 99, 235, 0.08) !important;
+  transform: translateX(4px);
+}
+
+.dockGridRowClickable:hover .dockGridCell {
+  background: transparent;
+}
+
+.dockGridRowClickable:focus {
+  outline: 2px solid rgba(37, 99, 235, 0.4);
+  outline-offset: -2px;
+}
+
+/* Update grid to remove Actions column */
+.dockGridTable {
+  display: grid;
+  grid-template-columns: 90px minmax(120px, 1.5fr) minmax(120px, 1.5fr) 110px 140px 100px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  animation: dockFadeIn 240ms ease-out;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  width: 100%;
+}
+
+.dockGridHeader {
+  display: contents;
+}
+
+.dockGridHeader .dockGridCell {
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(15, 23, 42, 0.6);
+  background: rgba(15, 23, 42, 0.02);
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  text-align: left;
+}
+
+.dockGridRow {
+  display: contents;
+  animation: dockRowIn 300ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.dockGridRow > .dockGridCell {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+  font-size: 13px;
+  color: rgba(15, 23, 42, 0.85);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-height: 56px;
+  text-align: left;
+}
+
+.dockGridRow:last-child > .dockGridCell {
+  border-bottom: none;
+}
+
+.dockGridRowClickable {
+  cursor: pointer;
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dockGridRowClickable:hover > .dockGridCell {
+  background: rgba(37, 99, 235, 0.04);
+}
+
+.dockGridRowClickable:focus {
+  outline: 2px solid rgba(37, 99, 235, 0.3);
+  outline-offset: -2px;
+}
+
+.dockGridDock { grid-column: 1; }
+.dockGridVehicle { grid-column: 2; }
+.dockGridDriver { grid-column: 3; }
+.dockGridStatus { grid-column: 4; }
+.dockGridRemaining { grid-column: 5; }
+.dockGridAllocated { grid-column: 6; }
+
+/* Action Dialog Modal */
+.dockActionModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 100;
+  animation: dockModalOverlayIn 200ms ease;
+}
+
+@keyframes dockModalOverlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.dockActionModal {
+  width: min(480px, 100%);
+  max-height: calc(100vh - 3rem);
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: dockModalIn 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dockModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dockActionModalHeader {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.02);
+}
+
+.dockActionModalTitle {
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.9);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.dockActionModalClose {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  background: #ffffff;
+  color: rgba(15, 23, 42, 0.6);
+  font-size: 1.5rem;
+  font-weight: 300;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 150ms ease;
+}
+
+.dockActionModalClose:hover {
+  background: rgba(15, 23, 42, 0.05);
+  color: rgba(15, 23, 42, 0.9);
+}
+
+.dockActionModalBody {
+  padding: 1.5rem;
+  overflow: auto;
+}
+
+/* Dialog Error Display */
+.dockDialogError {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 1rem;
+  color: #dc2626;
+  font-size: 0.9rem;
+  font-weight: 600;
+  animation: dockErrorIn 200ms ease;
+}
+
+/* Dialog Success Display */
+.dockDialogSuccess {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 1rem;
+  color: #15803d;
+  font-size: 0.9rem;
+  font-weight: 600;
+  animation: dockSuccessIn 200ms ease;
+}
+
+@keyframes dockSuccessIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dockErrorIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dock Details in Modal */
+.dockActionModalDetails {
+  background: rgba(15, 23, 42, 0.03);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.dockDetailRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.dockDetailRow:last-child {
+  border-bottom: none;
+}
+
+.dockDetailLabel {
+  font-size: 0.9rem;
+  color: rgba(15, 23, 42, 0.6);
+  font-weight: 600;
+}
+
+.dockDetailValue {
+  font-size: 0.95rem;
+  color: rgba(15, 23, 42, 0.9);
+  font-weight: 700;
+}
+
+/* Modal Action Buttons */
+.dockActionModalActions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dockModalActionGroup {
+  text-align: center;
+}
+
+.dockModalActionDesc {
+  color: rgba(15, 23, 42, 0.6);
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.dockModalActionButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dockModalBtn {
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  background: #ffffff;
+  color: rgba(15, 23, 42, 0.85);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 150ms ease;
+  text-align: center;
+}
+
+.dockModalBtn:hover:not(:disabled) {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.25);
+  transform: translateY(-1px);
+}
+
+.dockModalBtn:disabled {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: rgba(15, 23, 42, 0.4);
+  cursor: not-allowed;
+}
+
+.dockModalBtnPrimary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+}
+
+.dockModalBtnPrimary:hover:not(:disabled) {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.dockModalBtnReady {
+  background: #22c55e;
+  border-color: #22c55e;
+  color: white;
+}
+
+.dockModalBtnReady:hover:not(:disabled) {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+
+.dockModalBtnDanger {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: white;
+}
+
+.dockModalBtnDanger:hover:not(:disabled) {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.dockModalInputGroup {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.dockModalInput {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.dockModalInput:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.dockModalAddTimeSection {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  margin-top: 0.5rem;
+}
+
+.dockModalAddTimeLabel {
+  font-size: 0.9rem;
+  color: rgba(15, 23, 42, 0.6);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dockGridHeader {
+  display: contents;
+}
+
+.dockGridHeader .dockGridCell {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(15, 23, 42, 0.75);
+  background: rgba(15, 23, 42, 0.03);
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dockGridRow {
+  display: contents;
+  animation: dockRowIn 300ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.dockGridRow > .dockGridCell {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  font-size: 12.5px;
+  color: rgba(15, 23, 42, 0.92);
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  min-height: 70px;
+}
+
+/* Default button styling for better visibility */
+.dockBtn {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+  color: rgba(15, 23, 42, 0.8);
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.dockBtn:disabled {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.15);
+  color: rgba(15, 23, 42, 0.4);
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.dockGridRow:last-child > .dockGridCell {
+  border-bottom: none;
+}
+
+.dockGridDock { grid-column: 1; }
+.dockGridVehicle { grid-column: 2; }
+.dockGridDriver { grid-column: 3; }
+.dockGridStatus { grid-column: 4; }
+.dockGridRemaining { grid-column: 5; }
+.dockGridAllocated { grid-column: 6; }
+.dockGridActions { grid-column: 7; }
+
+/* Keep existing table styles as backup */
+.dockTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  animation: dockFadeIn 240ms ease-out;
+  table-layout: fixed;
+}
+
+.dockTable thead th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(15, 23, 42, 0.75);
+  background: rgba(15, 23, 42, 0.03);
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Explicit column widths using nth-child for precise alignment */
+.dockTable thead th:nth-child(1),
+.dockTable tbody td:nth-child(1) { width: 70px; min-width: 70px; max-width: 70px; }
+
+.dockTable thead th:nth-child(2),
+.dockTable tbody td:nth-child(2) { width: 140px; min-width: 140px; max-width: 140px; }
+
+.dockTable thead th:nth-child(3),
+.dockTable tbody td:nth-child(3) { width: 140px; min-width: 140px; max-width: 140px; }
+
+.dockTable thead th:nth-child(4),
+.dockTable tbody td:nth-child(4) { width: 120px; min-width: 120px; max-width: 120px; }
+
+.dockTable thead th:nth-child(5),
+.dockTable tbody td:nth-child(5) { width: 100px; min-width: 100px; max-width: 100px; }
+
+.dockTable thead th:nth-child(6),
+.dockTable tbody td:nth-child(6) { width: 85px; min-width: 85px; max-width: 85px; }
+
+.dockTable thead th:nth-child(7),
+.dockTable tbody td:nth-child(7) { width: auto; min-width: 300px; }
+
+.dockThDock,
+.dockTdDock { text-align: left; }
+
+.dockThVehicle,
+.dockTdVehicle { text-align: left; }
+
+.dockThDriver,
+.dockTdDriver { text-align: left; }
+
+.dockThStatus,
+.dockTdStatus { text-align: left; }
+
+.dockThRemaining,
+.dockTdRemaining { text-align: left; white-space: nowrap; }
+
+.dockThAllocated,
+.dockTdAllocated { text-align: left; }
+
+.dockThActions,
+.dockTdActions { text-align: left; }
+
+.dockTable tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  font-size: 12.5px;
+  color: rgba(15, 23, 42, 0.92);
+  vertical-align: middle !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  height: 48px;
+}
+
+.dockGridActions {
+  grid-column: 7;
+  overflow: visible !important;
+  padding: 10px 12px !important;
+  min-width: 520px;
+}
+
+.dockGridActions .dockSimpleActions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+}
+
+.dockGridActions .dockRowActions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+}
+
+.dockGridActions .dockBtn {
+  padding: 6px 10px;
+  font-size: 11px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-radius: 6px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dockGridActions .dockAddTimeGroup {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.dockGridActions .dockAddTimeCustom {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.dockGridActions .dockInputSmall {
+  min-width: 70px;
+  width: 70px;
+  padding: 6px 8px;
+  font-size: 11px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+/* Simplified Actions Layout - Vertical Stack */
+.dockSimpleActions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.dockSimpleActions .dockActionBtn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+  background: #ffffff;
+  color: rgba(15, 23, 42, 0.8);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 150ms ease;
+  white-space: nowrap;
+  min-width: 70px;
+  text-align: center;
+}
+
+.dockSimpleActions .dockActionBtn:hover:not(:disabled) {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.3);
+}
+
+.dockSimpleActions .dockActionBtn:disabled {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: rgba(15, 23, 42, 0.35);
+  cursor: not-allowed;
+}
+
+/* Row for main action buttons */
+.dockSimpleActions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.dockActionBtnPrimary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+}
+
+.dockActionBtnPrimary:hover:not(:disabled) {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.dockActionBtnReady {
+  background: #22c55e;
+  border-color: #22c55e;
+  color: white;
+}
+
+.dockActionBtnReady:hover:not(:disabled) {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+
+/* Ultra-specific Exit button styling */
+div.dockGridTable div.dockGridRow div.dockGridActions div.dockSimpleActions button.dockActionBtn.dockActionBtnDanger,
+.dockGridActions .dockSimpleActions .dockActionBtn.dockActionBtnDanger {
+  background: #dc2626 !important;
+  background-color: #dc2626 !important;
+  border: 2px solid #991b1b !important;
+  color: white !important;
+  font-weight: 800 !important;
+  font-size: 11px !important;
+  padding: 6px 14px !important;
+  border-radius: 6px !important;
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.5) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3) !important;
+  min-width: 60px !important;
+  text-align: center !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Disabled state */
+div.dockGridTable div.dockGridRow div.dockGridActions div.dockSimpleActions button.dockActionBtn.dockActionBtnDanger:disabled,
+.dockGridActions .dockSimpleActions .dockActionBtn.dockActionBtnDanger:disabled {
+  background: #fca5a5 !important;
+  background-color: #fca5a5 !important;
+  border-color: #ef4444 !important;
+  color: #991b1b !important;
+  opacity: 0.8 !important;
+}
+
+.dockSimpleInput {
+  width: 60px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+  font-size: 11px;
+  text-align: center;
+}
+
+.dockSimpleInput:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.dockSimpleAddTime {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+/* Remove old conflicting dockColDock class - now using dockTdDock */
+
+.dockColRemaining {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.dockRowActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.dockRowActions .dockBtn,
+.dockReadyRow,
+.dockTag {
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.dockRowActions .dockBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.dockAddTimeGroup {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.dockAddTimeCustom {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dockInputSmall {
+  min-width: 88px;
+  padding: 9px 10px;
+}
+
+.dockAvailable {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.dockAvailableCount {
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(34, 197, 94, 0.06);
+}
+
+.dockAvailableValue {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.dockAvailableLabel {
+  margin-top: 4px;
+  font-size: 12px;
+  color: rgba(15, 23, 42, 0.7);
+}
+
+.dockAvailableList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dockTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: white;
+  font-size: 12px;
+  color: rgba(15, 23, 42, 0.9);
+}
+
+.dockAllDocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dockTagAvailable {
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.35);
+  color: #166534;
+}
+
+.dockTagOccupied {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #991b1b;
+}
+
+.dockTagAvailable:hover,
+.dockTagOccupied:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+@keyframes dockFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dockGrid2 {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.dockDonutWrap {
+  margin-top: 14px;
+}
+
+.dockBoardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dockCard {
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 14px;
+  padding: 14px;
+  background: white;
+}
+
+.dockCardHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.dockCardTitle {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.dockCardSub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.dockPill {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  color: rgba(15, 23, 42, 0.9);
+}
+
+.dockPill.ready {
+  background: rgba(34, 197, 94, 0.14);
+  color: #15803d;
+}
+
+.dockCardRight {
+  text-align: right;
+}
+
+.dockRemainingLabel {
+  font-size: 12px;
+  color: rgba(15, 23, 42, 0.7);
+}
+
+.dockRemainingValue {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.dockMetaRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.dockMetaRow:first-of-type {
+  border-top: none;
+}
+
+.dockMetaLabel {
+  font-size: 12px;
+  color: rgba(15, 23, 42, 0.7);
+}
+
+.dockMetaValue {
+  font-size: 13px;
+  color: rgba(15, 23, 42, 0.92);
+}
+
+.dockMono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.dockActions {
+  margin-top: 12px;
+}
+
+.dockActionRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.dockAllocateRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.dockInput {
+  flex: 1;
+  min-width: 160px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  outline: none;
+}
+
+.dockBtn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: white;
+  cursor: pointer;
+}
+
+.dockBtn.primary {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.dockBtn.danger {
+  background: #ef4444;
+  color: white;
+  border-color: #ef4444;
+}
+
+.dockBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dockReadyList {
+  display: grid;
+  gap: 10px;
+}
+
+.dockReadyRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.dockReadyRow:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.dockReadyTitle {
+  display: flex;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.dockReadySub {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: rgba(15, 23, 42, 0.75);
+}
+
+.dockReadyActions {
+  display: flex;
+  align-items: center;
+}
+
+.dockSuccess {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(34, 197, 94, 0.12);
+  color: #15803d;
+}
+
+.dockTinyNote {
+  margin-top: 10px;
+  font-size: 12px;
+  color: rgba(15, 23, 42, 0.6);
+}
+
+/* Dock Activity styles */
+.dockActivityWrap {
+  width: 100%;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.dockActivityHeader {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr 1.2fr 1.2fr 1fr;
+  gap: 12px;
+  padding: 10px 12px;
+  background: rgba(15, 23, 42, 0.03);
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(15, 23, 42, 0.75);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.dockActivityRow {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr 1.2fr 1.2fr 1fr;
+  gap: 12px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  transition: background 140ms ease;
+}
+
+.dockActivityRow:last-child {
+  border-bottom: none;
+}
+
+.dockActivityRow:hover {
+  background: rgba(37, 99, 235, 0.04);
+}
+
+.dockActivityDock {
+  font-weight: 700;
+}
+
+.dockActivityVehicle {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.dockActivityStatus {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dockActivityStatus.notstarted {
+  background: rgba(15, 23, 42, 0.08);
+  color: rgba(15, 23, 42, 0.8);
+}
+
+.dockActivityStatus.inprogress {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+}
+
+.dockActivityStatus.completed {
+  background: rgba(34, 197, 94, 0.14);
+  color: #15803d;
+}
+
+@media (max-width: 1100px) {
+  .dockMgmtPage .dockKpiGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dockGrid2 {
+    grid-template-columns: 1fr;
+  }
+
+  .dockBoardGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .dockMgmtMainGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .dockActivityHeader,
+  .dockActivityRow {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  .dockActivityHeader > div:nth-child(4),
+  .dockActivityHeader > div:nth-child(5),
+  .dockActivityRow > div:nth-child(4),
+  .dockActivityRow > div:nth-child(5) {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .dockMgmtPage .dockKpiGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .dockAllocateRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dockInput {
+    min-width: 0;
+  }
+
+  .dockTable {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dockActivityHeader,
+  .dockActivityRow {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dockActivityHeader > div:nth-child(3),
+  .dockActivityRow > div:nth-child(3) {
+    display: none;
+  }
+}
+
+/* ================================ */
+/* SKELETON LOADING STATES          */
+/* ================================ */
+
+.dockSkeletonTable {
+  padding: 0.5rem 0;
+}
+
+.dockSkeletonRow {
+  display: grid;
+  grid-template-columns: 80px 100px 100px 100px 100px 80px 1fr;
+  gap: 0.75rem;
+  padding: 0.85rem 0.75rem;
+  align-items: center;
+  animation: dockSkeletonIn 400ms ease backwards;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+}
+
+.dockSkeletonCell {
+  height: 14px;
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.05) 25%, rgba(15, 23, 42, 0.1) 50%, rgba(15, 23, 42, 0.05) 75%);
+  background-size: 200% 100%;
+  border-radius: 6px;
+  animation: dockSkeletonShimmer 1.5s ease-in-out infinite;
+}
+
+.dockSkeletonDock { width: 60px; }
+.dockSkeletonVehicle { width: 80px; }
+.dockSkeletonDriver { width: 70px; }
+.dockSkeletonStatus { width: 70px; }
+.dockSkeletonRemaining { width: 60px; }
+.dockSkeletonAllocated { width: 50px; }
+.dockSkeletonActions { width: 150px; }
+
+@keyframes dockSkeletonIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dockSkeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ================================ */
+/* ENHANCED TABLE ROW ANIMATIONS    */
+/* ================================ */
+
+.dockTable tbody tr {
+  animation: dockRowIn 300ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.dockTable tbody tr::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: rgba(37, 99, 235, 0.8);
+  transform: scaleY(0);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dockTable tbody tr:hover {
+  background: rgba(37, 99, 235, 0.03);
+  transform: translateX(4px);
+}
+
+.dockTable tbody tr:hover::before {
+  transform: scaleY(1);
+}
+
+@keyframes dockRowIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================ */
+/* STATUS BADGES                    */
+/* ================================ */
+
+.dockStatusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 750;
+  transition: all 160ms ease;
+}
+
+.dockStatusBadge.notstarted {
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  color: rgba(15, 23, 42, 0.7);
+}
+
+.dockStatusBadge.inprogress {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: #b45309;
+  animation: dockPulse 2s ease-in-out infinite;
+}
+
+.dockStatusBadge.completed {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  color: #15803d;
+}
+
+@keyframes dockPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.dockTable tbody tr:hover .dockStatusBadge.inprogress {
+  transform: scale(1.05);
+}
+
+/* ================================ */
+/* DOCK BADGE STYLING               */
+/* ================================ */
+
+.dockColDockBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  color: rgba(37, 99, 235, 0.95);
+  font-weight: 800;
+  font-size: 0.85rem;
+  transition: all 160ms ease;
+  white-space: nowrap;
+  overflow: visible;
+  min-width: fit-content;
+}
+
+.dockGridRow:hover .dockColDockBadge {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+}
+
+/* Ensure dock grid cell shows full content */
+.dockGridDock {
+  grid-column: 1;
+  overflow: visible !important;
+}
+
+/* ================================ */
+/* REMAINING TIME STYLING           */
+/* ================================ */
+
+.dockRemainingTime {
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.9);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.dockCompletedTime {
+  font-weight: 650;
+  color: rgba(34, 197, 94, 0.9);
+  font-size: 0.8rem;
+}
+
+/* ================================ */
+/* DOCK TAG ANIMATIONS              */
+/* ================================ */
+
+.dockTag {
+  animation: dockTagIn 300ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dockTagIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.dockTag:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+}
+
+/* ================================ */
+/* READY FOR EXIT SECTION           */
+/* ================================ */
+
+.dockReadyRow {
+  animation: dockReadyRowIn 300ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.dockReadyRow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+  border-color: rgba(37, 99, 235, 0.2);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+@keyframes dockReadyRowIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ================================ */
+/* ENHANCED BUTTONS                 */
+/* ================================ */
+
+.dockBtn {
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.dockBtn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.2) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.dockBtn:hover::after {
+  opacity: 1;
+}
+
+.dockBtn.primary {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+.dockBtn.primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+  transform: translateY(-2px);
+}
+
+.dockBtn.danger {
+  background: linear-gradient(180deg, #f87171 0%, #ef4444 100%) !important;
+  color: white !important;
+  border-color: #ef4444 !important;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.25) !important;
+}
+
+.dockBtn.danger:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%) !important;
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4) !important;
+  transform: translateY(-2px);
+}
+
+.dockBtn.danger:disabled {
+  background: linear-gradient(180deg, #fca5a5 0%, #f87171 100%) !important;
+  color: white !important;
+  opacity: 0.6;
+}
+
+.dockBtn.ready {
+  background: linear-gradient(180deg, #34d399 0%, #22c55e 100%);
+  color: white;
+  border-color: #22c55e;
+  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.25);
+}
+
+.dockBtn.ready:hover:not(:disabled) {
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  box-shadow: 0 4px 16px rgba(34, 197, 94, 0.4);
+  transform: translateY(-2px);
+}
+
+/* ================================ */
+/* KPI CARDS ENHANCEMENT            */
+/* ================================ */
+
+.dockMgmtPage .dashStatCard {
+  transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: dockKpiIn 400ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.dockMgmtPage .dashStatCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.12);
+}
+
+@keyframes dockKpiIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dockMgmtPage .dashStatCard:nth-child(1) { animation-delay: 0ms; }
+.dockMgmtPage .dashStatCard:nth-child(2) { animation-delay: 50ms; }
+.dockMgmtPage .dashStatCard:nth-child(3) { animation-delay: 100ms; }
+.dockMgmtPage .dashStatCard:nth-child(4) { animation-delay: 150ms; }
+
+/* ================================ */
+/* EMPTY STATE ENHANCEMENTS         */
+/* ================================ */
+
+.dockEmptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: rgba(15, 23, 42, 0.5);
+  animation: dockFadeIn 300ms ease;
+}
+
+.dockEmptyState::before {
+  content: '📦';
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  opacity: 0.5;
+  animation: dockBounce 2s ease infinite;
+}
+
+@keyframes dockBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ================================ */
+/* ACTIVITY SECTION ENHANCEMENTS    */
+/* ================================ */
+
+.dockActivityRow {
+  animation: dockActivityIn 250ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes dockActivityIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ================================ */
+/* DONUT CHART ENHANCEMENTS         */
+/* ================================ */
+
+.dockDonutAnimated {
+  animation: dockDonutWrapIn 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dockDonutWrapIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

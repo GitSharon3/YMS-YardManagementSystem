@@ -1,0 +1,26 @@
+namespace Yms.Core.Dtos.Vehicles;
+
+public sealed record VehicleDto(
+    Guid Id,
+    string VehicleNumber,
+    string? LicensePlate,
+    string? TrailerNumber,
+    string? CarrierName,
+    string Type,
+    string Status,
+    bool IsOnHold,
+    string? HoldReason,
+    Guid? NextAppointmentId,
+    DateTime? NextAppointmentStartUtc,
+    DateTime? NextAppointmentEndUtc,
+    string? NextAppointmentPriority,
+    string? NextAppointmentStatus,
+    Guid? YardSectionId,
+    string? YardSectionName,
+    Guid? DockId,
+    string? DockName,
+    Guid? DriverId,
+    Guid? DriverUserId,
+    string? DriverName,
+    DateTime CreatedAtUtc,
+    DateTime? UpdatedAt);

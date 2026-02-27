@@ -1,0 +1,616 @@
+.yardTasksPage {
+  animation: yardFadeIn 280ms ease both;
+}
+
+@media (max-width: 780px) {
+  .yardMoveRow {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    align-items: start;
+  }
+
+  .yardMoveValue {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .yardKpis {
+    grid-template-columns: 1fr;
+  }
+
+  .yardDockGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .yardSlotGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .yardSlotGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@keyframes yardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.yardHeaderActions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.yardBtn {
+  height: 38px;
+  padding: 0 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  font-weight: 800;
+  color: rgba(15, 23, 42, 0.82);
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.yardBtn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(37, 99, 235, 0.26);
+  box-shadow: 0 16px 46px rgba(15, 23, 42, 0.08);
+}
+
+.yardBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.yardBtn.primary {
+  border-color: rgba(37, 99, 235, 0.28);
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+
+.yardBtn.danger {
+  border-color: rgba(239, 68, 68, 0.30);
+  background: rgba(239, 68, 68, 0.12);
+  color: rgba(185, 28, 28, 0.95);
+}
+
+.yardSuccess {
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(34, 197, 94, 0.22);
+  background: rgba(34, 197, 94, 0.10);
+  color: rgba(15, 23, 42, 0.84);
+  font-weight: 850;
+  box-shadow: 0 18px 60px rgba(15, 23, 42, 0.06);
+  animation: yardPanelIn 220ms ease both;
+}
+
+.yardKpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.yardKpi {
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 60px rgba(15, 23, 42, 0.06);
+  padding: 0.9rem 1rem;
+}
+
+.yardKpiLabel {
+  font-size: 0.8rem;
+  color: rgba(15, 23, 42, 0.6);
+  font-weight: 800;
+}
+
+.yardKpiValue {
+  margin-top: 0.25rem;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.92);
+}
+
+.yardKpiHint {
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  color: rgba(15, 23, 42, 0.55);
+  font-weight: 750;
+}
+
+.yardTasksGrid {
+  display: grid;
+  grid-template-columns: minmax(520px, 1fr) 520px;
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.yardColLeft,
+.yardColRight {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.yardColRight {
+  position: sticky;
+  top: 86px;
+  height: calc(100vh - 102px);
+  overflow: hidden;
+  align-self: start;
+}
+
+.yardColRight > .dashCard {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.yardColRight > .dashCard > .dashCardBody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 0.25rem;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+.yardLayout {
+  display: grid;
+  grid-template-columns: minmax(520px, 1fr) 520px;
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.yardLeft,
+.yardRight {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.yardTruckList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.yardTruckTools {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+
+.yardTruckToolsRow {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.yardSearchInput {
+  flex: 1;
+  min-width: 220px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  padding: 0 0.75rem;
+  background: rgba(255, 255, 255, 0.95);
+  font-weight: 850;
+  color: rgba(15, 23, 42, 0.82);
+  outline: none;
+}
+
+.yardSearchInput:focus {
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+.yardFilterSelect {
+  flex: 0 1 auto;
+  min-width: 140px;
+}
+
+.yardTruckToolsCount {
+  margin-left: auto;
+  font-weight: 850;
+  color: rgba(15, 23, 42, 0.62);
+  font-size: 0.9rem;
+}
+
+.yardEmpty {
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px dashed rgba(15, 23, 42, 0.14);
+  background: rgba(15, 23, 42, 0.02);
+  color: rgba(15, 23, 42, 0.7);
+  font-weight: 750;
+}
+
+.yardTruckRow {
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 0.85rem;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.02);
+  cursor: pointer;
+  display: grid;
+  gap: 0.55rem;
+  transition: transform 170ms ease, box-shadow 170ms ease, border-color 170ms ease;
+}
+
+.yardTruckRow:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 55px rgba(15, 23, 42, 0.08);
+}
+
+.yardTruckRow.active {
+  border-color: rgba(37, 99, 235, 0.3);
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.yardTruckTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.yardTruckId {
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.92);
+}
+
+.yardTruckMeta {
+  color: rgba(15, 23, 42, 0.55);
+  font-weight: 800;
+}
+
+.yardTruckSub {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(15, 23, 42, 0.65);
+  font-weight: 750;
+  font-size: 0.85rem;
+}
+
+.yardDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.yardTruckBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.yardTabs {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  margin-bottom: 0.8rem;
+}
+
+.yardTab {
+  height: 34px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  font-weight: 850;
+  color: rgba(15, 23, 42, 0.75);
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.yardTab.active {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(37, 99, 235, 0.26);
+  color: #1d4ed8;
+}
+
+.yardMovePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  animation: yardPanelIn 220ms ease both;
+}
+
+@keyframes yardPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.yardMoveRow {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.yardMoveLabel {
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.74);
+  font-size: 0.85rem;
+}
+
+.yardMoveValue {
+  min-width: 0;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.yardStrong {
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.92);
+}
+
+.yardMuted {
+  color: rgba(15, 23, 42, 0.62);
+  font-weight: 750;
+  font-size: 0.9rem;
+}
+
+.yardSelect {
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  padding: 0 0.7rem;
+  background: #ffffff;
+  font-weight: 850;
+  color: rgba(15, 23, 42, 0.78);
+  outline: none;
+}
+
+.yardSelect:focus {
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+.yardMoveActions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.2rem;
+}
+
+.yardSlotGridWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.yardRow {
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.01);
+  padding: 0.85rem;
+}
+
+.yardRowLabel {
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.74);
+  font-size: 0.85rem;
+  margin-bottom: 0.65rem;
+}
+
+.yardSlotGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.yardSlot {
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: rgba(34, 197, 94, 0.09);
+  padding: 0.65rem 0.7rem;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+ .yardSlot:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+ }
+
+ .yardSlot:disabled:hover {
+  transform: none;
+  box-shadow: none;
+ }
+
+.yardSlot:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 46px rgba(15, 23, 42, 0.08);
+}
+
+.yardSlot.occupied {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.28);
+}
+
+.yardSlot.active {
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+.yardSlotName {
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.9);
+}
+
+.yardSlotMeta {
+  margin-top: 0.15rem;
+  font-weight: 800;
+  font-size: 0.78rem;
+  color: rgba(15, 23, 42, 0.62);
+}
+
+.yardDockGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.yardDock {
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  background: rgba(37, 99, 235, 0.08);
+  padding: 0.75rem 0.8rem;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+ .yardDock:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+ }
+
+ .yardDock:disabled:hover {
+  transform: none;
+  box-shadow: none;
+ }
+
+.yardDock:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 46px rgba(15, 23, 42, 0.08);
+}
+
+.yardDock.occupied {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.28);
+}
+
+.yardDock.maintenance {
+  background: rgba(148, 163, 184, 0.25);
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.yardDock.active {
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+.yardDockName {
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.9);
+}
+
+.yardDockMeta {
+  margin-top: 0.2rem;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: rgba(15, 23, 42, 0.62);
+}
+
+@media (max-width: 1180px) {
+  .yardLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .yardTasksGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .yardColRight {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .yardColRight > .dashCard {
+    flex: initial;
+    min-height: initial;
+  }
+
+  .yardColRight > .dashCard > .dashCardBody {
+    overflow: visible;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 920px) {
+  .yardKpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .yardSlotGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .yardMoveRow {
+    grid-template-columns: 1fr;
+  }
+
+  .yardTruckToolsCount {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .yardKpis {
+    grid-template-columns: 1fr;
+  }
+
+  .yardSlotGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .yardDockGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .yardSearchInput {
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .yardFilterSelect {
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .yardTruckToolsRow {
+    gap: 0.5rem;
+  }
+}

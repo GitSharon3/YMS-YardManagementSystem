@@ -1,0 +1,1107 @@
+/**
+ * Yard Inspection Page Styles
+ * Consistent with YMS Dashboard theme
+ * Primary: #2563eb (blue)
+ * Text: #0f172a
+ * Background: #f4f6fb
+ * Card bg: #ffffff
+ */
+
+/* ============================================
+   LAYOUT & GRID
+   ============================================ */
+
+.yardInspectionGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  animation: pageLoad 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes pageLoad {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px) scale(0.98); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) scale(1); 
+  }
+}
+
+@media (max-width: 1100px) {
+  .yardInspectionGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Left side - 4 cards stacked vertically */
+.yardInspectionLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.yardInspectionLeft .yardInspectionSectionHeader {
+  margin-bottom: 0.5rem;
+  animation: slideInLeft 0.4s ease-out;
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.yardInspectionSectionTitle {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.3rem 0;
+}
+
+.yardInspectionSectionDesc {
+  font-size: 0.9rem;
+  color: rgba(15, 23, 42, 0.6);
+  margin: 0;
+}
+
+/* Cards on left */
+.yardInspectionLeft .dashboardCard {
+  margin-bottom: 0;
+  animation: cardSlideUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.yardInspectionLeft .dashboardCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s ease;
+}
+
+.yardInspectionLeft .dashboardCard:hover::before {
+  left: 100%;
+}
+
+.yardInspectionLeft .dashboardCard:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12), 0 8px 20px rgba(37, 99, 235, 0.1);
+}
+
+.yardInspectionLeft .dashboardCard:nth-child(2) { animation-delay: 0.08s; }
+.yardInspectionLeft .dashboardCard:nth-child(3) { animation-delay: 0.16s; }
+.yardInspectionLeft .dashboardCard:nth-child(4) { animation-delay: 0.24s; }
+.yardInspectionLeft .dashboardCard:nth-child(5) { animation-delay: 0.32s; }
+
+@keyframes cardSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 1200px) {
+  .yardInspectionLeft {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   HEADER & ACTIONS
+   ============================================ */
+
+.yardInspectionHeaderActions {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .yardInspectionHeaderActions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .yardInspectionHeaderActions .yardInspectionBtn {
+    width: 100%;
+  }
+}
+
+.yardInspectionSectionTitle {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.35rem 0;
+}
+
+.yardInspectionSectionDesc {
+  font-size: 0.9rem;
+  color: rgba(15, 23, 42, 0.6);
+  margin: 0;
+}
+
+/* ============================================
+   TOOLS & SEARCH
+   ============================================ */
+
+.yardInspectionTools {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.yardInspectionSearch {
+  width: 100%;
+  padding: 0.75rem 0.75rem 0.75rem 2.6rem;
+  border: 1.5px solid rgba(15, 23, 42, 0.1);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 0.85rem center;
+  color: #0f172a;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.yardInspectionSearch:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15), 0 4px 20px rgba(37, 99, 235, 0.1);
+  transform: scale(1.01);
+}
+
+.yardInspectionSearch::placeholder {
+  color: rgba(15, 23, 42, 0.4);
+  transition: all 0.2s ease;
+}
+
+.yardInspectionSearch:focus::placeholder {
+  color: rgba(15, 23, 42, 0.25);
+  transform: translateX(5px);
+}
+
+/* ============================================
+   GLOBAL TOOLS BAR (Search + Stats)
+   ============================================ */
+
+.yardInspectionGlobalTools {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  animation: slideDown 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.yardInspectionSearchWrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+.yardInspectionStats {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.yardInspectionStatItem {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  background: rgba(15, 23, 42, 0.03);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 10px;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.yardInspectionStatItem:hover {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.2);
+  transform: translateY(-1px);
+}
+
+.yardInspectionStatLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(15, 23, 42, 0.55);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.yardInspectionStatValue {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #2563eb;
+  min-width: 1.2rem;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .yardInspectionGlobalTools {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .yardInspectionStats {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .yardInspectionGlobalTools {
+    padding: 0.75rem 0.85rem;
+    gap: 0.75rem;
+  }
+
+  .yardInspectionStats {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .yardInspectionStatItem {
+    flex: 1 1 42%;
+    justify-content: space-between;
+  }
+}
+
+/* ============================================
+   COUNT BADGES
+   ============================================ */
+
+.yardInspectionCount {
+  font-size: 0.85rem;
+  color: rgba(15, 23, 42, 0.6);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.yardInspectionStrong {
+  color: #2563eb;
+  font-weight: 800;
+  background: rgba(37, 99, 235, 0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.yardInspectionStrong:hover {
+  background: rgba(37, 99, 235, 0.2);
+  transform: scale(1.08) translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+/* ============================================
+   VEHICLE LIST (Scrollable)
+   ============================================ */
+
+.yardInspectionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 280px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 0.25rem;
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+.yardInspectionList::-webkit-scrollbar {
+  width: 6px;
+}
+
+.yardInspectionList::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.04);
+  border-radius: 3px;
+}
+
+.yardInspectionList::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.15);
+  border-radius: 3px;
+}
+
+.yardInspectionList::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.25);
+}
+
+/* ============================================
+   VEHICLE ROW
+   ============================================ */
+
+.yardInspectionRow {
+  display: flex;
+  align-items: stretch;
+  background: #ffffff;
+  border: 1.5px solid rgba(15, 23, 42, 0.06);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: rowSlideIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  position: relative;
+}
+
+.yardInspectionRow::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #2563eb;
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+  border-radius: 14px 0 0 14px;
+}
+
+.yardInspectionRow:hover {
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(37, 99, 235, 0.08);
+  transform: translateY(-2px) scale(1.005);
+}
+
+.yardInspectionRow:hover::after {
+  transform: scaleY(1);
+}
+
+.yardInspectionRow.active {
+  border-color: rgba(37, 99, 235, 0.5);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12), 0 12px 40px rgba(15, 23, 42, 0.1);
+  background: linear-gradient(135deg, #ffffff 0%, rgba(37, 99, 235, 0.05) 100%);
+}
+
+.yardInspectionRow.active::after {
+  transform: scaleY(1);
+}
+
+.yardInspectionRow:nth-child(1) { animation-delay: 0.05s; }
+.yardInspectionRow:nth-child(2) { animation-delay: 0.1s; }
+.yardInspectionRow:nth-child(3) { animation-delay: 0.15s; }
+.yardInspectionRow:nth-child(4) { animation-delay: 0.2s; }
+.yardInspectionRow:nth-child(5) { animation-delay: 0.25s; }
+
+@keyframes rowSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.yardInspectionRowSelect {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0.9rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .yardInspectionRowSelect {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .yardInspectionRowBadges {
+    width: 100%;
+  }
+}
+
+.yardInspectionRowSelect:hover {
+  background: rgba(37, 99, 235, 0.03);
+}
+
+.yardInspectionRowMain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.yardInspectionRowTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.yardInspectionMono {
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.yardInspectionMuted {
+  font-size: 0.8rem;
+  color: rgba(15, 23, 42, 0.55);
+  font-weight: 500;
+}
+
+.yardInspectionRowSub {
+  font-size: 0.8rem;
+  color: rgba(15, 23, 42, 0.55);
+}
+
+.yardInspectionRowBadges {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ============================================
+   UPDATE BUTTON
+   ============================================ */
+
+.yardInspectionUpdateBtn {
+  padding: 0.55rem 1rem;
+  margin: 0.5rem;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  opacity: 0;
+  transform: scale(0.9) translateX(-10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.yardInspectionUpdateBtn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.yardInspectionUpdateBtn:hover::before {
+  width: 100px;
+  height: 100px;
+}
+
+.yardInspectionRow:hover .yardInspectionUpdateBtn {
+  opacity: 1;
+  transform: scale(1) translateX(0);
+}
+
+.yardInspectionUpdateBtn:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+  transform: scale(1.05);
+}
+
+.yardInspectionUpdateBtn:active {
+  transform: scale(0.97);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.yardInspectionBtn {
+  padding: 0.6rem 1rem;
+  background: #ffffff;
+  border: 1.5px solid rgba(15, 23, 42, 0.1);
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.yardInspectionBtn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(37, 99, 235, 0.1);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.yardInspectionBtn:hover:not(:disabled)::after {
+  width: 80px;
+  height: 80px;
+}
+
+.yardInspectionBtn:hover:not(:disabled) {
+  border-color: rgba(37, 99, 235, 0.5);
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.04);
+  transform: translateY(-1px);
+}
+
+.yardInspectionBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.yardInspectionBtn.primary {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+.yardInspectionBtn.primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   SELECTED VEHICLE - Compact
+   ============================================ */
+.yardInspectionSelected {
+  animation: slideInRight 0.4s ease-out;
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.yardInspectionSelectedHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.yardInspectionSelectedTitle {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+  font-family: 'SF Mono', 'Monaco', monospace;
+}
+
+.yardInspectionSelectedSub {
+  font-size: 0.85rem;
+  color: rgba(15, 23, 42, 0.6);
+  margin-top: 0.1rem;
+}
+
+.yardInspectionSelectedBadges {
+  display: flex;
+  gap: 0.35rem;
+}
+
+/* Meta grid - Compact */
+.yardInspectionMetaGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.yardInspectionMetaItem {
+  background: rgba(15, 23, 42, 0.03);
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.yardInspectionMetaLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgba(15, 23, 42, 0.55);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.yardInspectionMetaValue {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* Actions - Compact */
+.yardInspectionActions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.yardInspectionActionRow {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 8px;
+  padding: 0.7rem;
+}
+
+.yardInspectionActionLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.yardInspectionActionLabel::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #2563eb;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+
+.yardInspectionActionControls {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* ============================================
+   SELECT DROPDOWN
+   ============================================ */
+
+.yardInspectionSelect {
+  flex: 1;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 10px;
+  font-size: 0.85rem;
+  background: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.yardInspectionSelect:focus {
+  border-color: rgba(37, 99, 235, 0.55);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.yardInspectionSelect:disabled {
+  background: rgba(15, 23, 42, 0.04);
+  cursor: not-allowed;
+}
+
+/* ============================================
+   HINT MESSAGE
+   ============================================ */
+
+.yardInspectionHint {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: 10px;
+  color: #b45309;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ============================================
+  /* YARD SLOTS GRID (Scrollable) - Wider slots */
+.yardInspectionSlotGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+  gap: 0.6rem;
+  max-height: 280px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.3rem;
+}
+
+@media (max-width: 640px) {
+  .yardInspectionSlotGrid {
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    max-height: 220px;
+  }
+}
+
+.yardInspectionSlotGrid::-webkit-scrollbar {
+  width: 5px;
+}
+
+.yardInspectionSlotGrid::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.04);
+  border-radius: 3px;
+}
+
+.yardInspectionSlotGrid::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.15);
+  border-radius: 3px;
+}
+
+.yardInspectionSlot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 0.5rem;
+  background: rgba(34, 197, 94, 0.08);
+  border: 1.5px solid rgba(34, 197, 94, 0.3);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: slotFadeIn 0.3s ease-out both;
+}
+
+@keyframes slotFadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.yardInspectionSlot:hover:not(:disabled) {
+  border-color: rgba(34, 197, 94, 0.7);
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(34, 197, 94, 0.25);
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.yardInspectionSlot.selected {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  border-color: #1d4ed8;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+  animation: selectedGlow 2s ease-in-out infinite;
+}
+
+@keyframes selectedGlow {
+  0%, 100% { 
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 8px 30px rgba(37, 99, 235, 0.6);
+    transform: scale(1.02);
+  }
+}
+
+.yardInspectionSlot.occupied {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: rgba(15, 23, 42, 0.7);
+  cursor: not-allowed;
+}
+
+.yardInspectionSlot:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.yardInspectionSlot.selected .yardInspectionSlotName,
+.yardInspectionSlot.selected .yardInspectionSlotMeta {
+  color: #ffffff;
+}
+
+.yardInspectionSlotName {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.yardInspectionSlotMeta {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #15803d;
+  margin-top: 0.2rem;
+}
+
+.yardInspectionSlot.occupied .yardInspectionSlotMeta {
+  color: #b91c1c;
+}
+
+/* DOCKS GRID (Scrollable) - Wider docks */
+.yardInspectionDockGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 0.6rem;
+  max-height: 200px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.3rem;
+}
+
+@media (max-width: 640px) {
+  .yardInspectionDockGrid {
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    max-height: 200px;
+  }
+}
+
+.yardInspectionDockGrid::-webkit-scrollbar {
+  width: 5px;
+}
+
+.yardInspectionDockGrid::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.04);
+  border-radius: 3px;
+}
+
+.yardInspectionDockGrid::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.15);
+  border-radius: 3px;
+}
+
+.yardInspectionDock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 0.5rem;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1.5px solid rgba(37, 99, 235, 0.3);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: slotFadeIn 0.3s ease-out both;
+}
+
+.yardInspectionDock:hover:not(:disabled) {
+  border-color: rgba(37, 99, 235, 0.7);
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.25);
+  background: rgba(37, 99, 235, 0.12);
+}
+
+.yardInspectionDock.selected {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  border-color: #1d4ed8;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+  animation: selectedGlow 2s ease-in-out infinite;
+}
+
+.yardInspectionDock.occupied {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: rgba(15, 23, 42, 0.7);
+  cursor: not-allowed;
+}
+
+.yardInspectionDock:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.yardInspectionDock.selected .yardInspectionDockName,
+.yardInspectionDock.selected .yardInspectionDockMeta {
+  color: #ffffff;
+}
+
+.yardInspectionDockName {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.yardInspectionDockMeta {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #1d4ed8;
+  margin-top: 0.2rem;
+}
+
+.yardInspectionDock.occupied .yardInspectionDockMeta {
+  color: #b91c1c;
+}
+
+/* ============================================
+   BOARDS CONTAINER
+   ============================================ */
+
+.yardInspectionBoards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* ============================================
+   STATES & MESSAGES
+   ============================================ */
+
+.yardInspectionSuccess {
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  background: rgba(34, 197, 94, 0.1);
+  color: #15803d;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  animation: slideInDown 0.3s ease-out;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Empty state */
+.emptyState {
+  padding: 1.5rem 1rem;
+  border-radius: 12px;
+  border: 1px dashed rgba(15, 23, 42, 0.18);
+  color: rgba(15, 23, 42, 0.55);
+  text-align: center;
+  font-size: 0.9rem;
+  background: rgba(15, 23, 42, 0.02);
+}
+
+/* Loading state */
+.ymsLoading {
+  padding: 2rem;
+  color: rgba(15, 23, 42, 0.55);
+  text-align: center;
+}
+
+/* Error state */
+.ymsError {
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  background: rgba(239, 68, 68, 0.08);
+  color: #b91c1c;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .yardInspectionGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .yardInspectionLeft {
+    grid-template-columns: 1fr;
+  }
+
+  .yardInspectionMetaGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .yardInspectionActionControls {
+    flex-direction: column;
+  }
+
+  .yardInspectionRow {
+    flex-direction: column;
+  }
+
+  .yardInspectionUpdateBtn {
+    margin: 0 0.75rem 0.75rem;
+    width: calc(100% - 1.5rem);
+  }
+
+  .yardInspectionSelectedHeader {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+.yardInspectionRowSelect:focus-visible,
+.yardInspectionUpdateBtn:focus-visible,
+.yardInspectionBtn:focus-visible,
+.yardInspectionSlot:focus-visible,
+.yardInspectionDock:focus-visible,
+.yardInspectionSearch:focus-visible,
+.yardInspectionSelect:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .yardInspectionRow,
+  .yardInspectionSlot,
+  .yardInspectionDock,
+  .dashboardCard {
+    animation: none;
+    transition: none;
+  }
+}

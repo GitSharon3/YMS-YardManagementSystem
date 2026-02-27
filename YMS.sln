@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Yms.Api", "yms-backend\src\Yms.Api\Yms.Api.csproj", "{7FE7980B-A69C-57A6-0FB6-E78331656362}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7FE7980B-A69C-57A6-0FB6-E78331656362}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7FE7980B-A69C-57A6-0FB6-E78331656362}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7FE7980B-A69C-57A6-0FB6-E78331656362}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7FE7980B-A69C-57A6-0FB6-E78331656362}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {94E80BE1-1D72-48D1-845F-CB152613B64D}
+	EndGlobalSection
+EndGlobal
