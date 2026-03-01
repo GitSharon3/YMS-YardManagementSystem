@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { YardSlotDto, DockSlotDto } from '../../api/yardTasks';
@@ -202,6 +202,7 @@ export function YardMap({
   const [yardData, setYardData] = useState<{ docks: Dock[]; slots: YardSlot[]; gates: Gate[] } | null>(null);
   const [loading, setLoading] = useState(!data);
   const [error, setError] = useState<string | null>(null);
+  const transformWrapperRef = useRef<any>(null);
 
   useEffect(() => {
     if (data) {
@@ -312,6 +313,7 @@ export function YardMap({
 
       <div className="yard-map-content" style={{ opacity: loading ? 0.5 : 1, minHeight: compact ? '180px' : '400px' }}>
         <TransformWrapper
+          ref={transformWrapperRef}
           initialScale={compact ? 0.8 : 0.85}
           minScale={compact ? 0.4 : 0.4}
           maxScale={compact ? 2 : 3}
@@ -319,6 +321,25 @@ export function YardMap({
           wheel={{ step: 0.1 }}
           panning={{ disabled: false }}
         >
+          <div className={`yard-zoom-controls ${compact ? 'yard-zoom-controls-compact' : ''}`}>
+            <button
+              type="button"
+              className="yard-zoom-btn"
+              onClick={() => transformWrapperRef.current?.zoomIn?.()}
+              aria-label="Zoom in"
+            >
+              +
+            </button>
+            <button
+              type="button"
+              className="yard-zoom-btn"
+              onClick={() => transformWrapperRef.current?.zoomOut?.()}
+              aria-label="Zoom out"
+            >
+              -
+            </button>
+          </div>
+
           <TransformComponent wrapperClass="yard-map-wrapper" contentClass="yard-map-svg-container">
             <svg 
               viewBox={`0 0 ${svgWidth} ${svgHeight}`}
@@ -343,10 +364,9 @@ export function YardMap({
                   <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e2e8f0" strokeWidth="0.5"/>
                 </pattern>
               </defs>
-
               {/* Background grid */}
               <rect x={yardPadding} y={yardPadding} width={yardWidth} height={yardHeight} fill="url(#grid)" opacity="0.5" />
-              
+
               {/* Yard boundary */}
               <rect 
                 x={yardPadding} 
@@ -362,7 +382,6 @@ export function YardMap({
 
               <text x={svgWidth / 2} y={yardPadding - 20} textAnchor="middle" className="yard-label"></text>
 
-              {/* Gates */}
               <g className="gates">
                 {gates.map((gate) => (
                   <g

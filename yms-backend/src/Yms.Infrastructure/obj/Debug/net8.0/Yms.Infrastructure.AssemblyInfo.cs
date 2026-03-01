@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Yms.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2641a8125e988e72fd6301eef4c942c8d8bef6ef")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+61d51bf1c0e28fb0f32dc1c97faa096ea3e7be8d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Yms.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Yms.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
