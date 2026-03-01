@@ -32,3 +32,4 @@
 /Users/sharonkadariya/Downloads/yms-main-2/yms-backend/src/Yms.Core/obj/Debug/net8.0/refint/Yms.Core.dll
 /Users/sharonkadariya/Downloads/yms-main-2/yms-backend/src/Yms.Core/obj/Debug/net8.0/Yms.Core.pdb
 /Users/sharonkadariya/Downloads/yms-main-2/yms-backend/src/Yms.Core/obj/Debug/net8.0/ref/Yms.Core.dll
+/Users/sharonkadariya/Downloads/YMS/yms-backend/src/Yms.Core/obj/Debug/net8.0/Yms.Core.sourcelink.json

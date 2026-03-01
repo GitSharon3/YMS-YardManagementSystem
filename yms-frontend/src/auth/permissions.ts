@@ -93,7 +93,7 @@ export function canSeeNavItem(role: string | undefined | null, to: string): bool
   }
 
   if (to === 'yard-map') {
-    return r === 'Operator' || r === 'YardJockey' || r === 'ViewOnly' || r === 'GateSecurity' || r === 'Driver';
+    return true;
   }
 
   if (to === 'vehicles') {

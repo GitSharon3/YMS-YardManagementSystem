@@ -31,7 +31,6 @@ public sealed class DocksController : ControllerBase
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>List of docks</returns>
     [HttpGet]
-    [Authorize(Roles = $"{nameof(UserRole.Admin)},{nameof(UserRole.YardManager)},{nameof(UserRole.GateSecurity)},{nameof(UserRole.ViewOnly)}")]
     public async Task<ActionResult<List<DockDto>>> GetAll(
         [FromQuery] Guid? yardId = null,
         [FromQuery] int take = 250,

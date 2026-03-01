@@ -22,7 +22,6 @@ public sealed class YardTasksController : ControllerBase
 
     /// Returns yard overview (checked-in, slots, docks, etc.)
     [HttpGet("overview")]
-    [Authorize(Roles = $"{nameof(UserRole.Admin)},{nameof(UserRole.YardManager)},{nameof(UserRole.Operator)},{nameof(UserRole.YardJockey)},{nameof(UserRole.ViewOnly)},{nameof(UserRole.GateSecurity)},{nameof(UserRole.Driver)}")]
     public async Task<ActionResult<YardTasksOverviewDto>> GetOverview(CancellationToken cancellationToken = default)
     {
         var nowUtc = DateTime.UtcNow;

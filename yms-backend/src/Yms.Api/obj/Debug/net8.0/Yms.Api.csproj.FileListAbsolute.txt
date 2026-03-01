@@ -264,3 +264,4 @@
 /Users/sharonkadariya/Downloads/yms-main-2/yms-backend/src/Yms.Api/obj/Debug/net8.0/Yms.Api.pdb
 /Users/sharonkadariya/Downloads/yms-main-2/yms-backend/src/Yms.Api/obj/Debug/net8.0/Yms.Api.genruntimeconfig.cache
 /Users/sharonkadariya/Downloads/yms-main-2/yms-backend/src/Yms.Api/obj/Debug/net8.0/ref/Yms.Api.dll
+/Users/sharonkadariya/Downloads/YMS/yms-backend/src/Yms.Api/obj/Debug/net8.0/Yms.Api.sourcelink.json

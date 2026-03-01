@@ -50,3 +50,4 @@
 /Users/sharonkadariya/Downloads/yms-main-2/yms-backend/src/Yms.Application/obj/Debug/net8.0/refint/Yms.Application.dll
 /Users/sharonkadariya/Downloads/yms-main-2/yms-backend/src/Yms.Application/obj/Debug/net8.0/Yms.Application.pdb
 /Users/sharonkadariya/Downloads/yms-main-2/yms-backend/src/Yms.Application/obj/Debug/net8.0/ref/Yms.Application.dll
+/Users/sharonkadariya/Downloads/YMS/yms-backend/src/Yms.Application/obj/Debug/net8.0/Yms.Application.sourcelink.json

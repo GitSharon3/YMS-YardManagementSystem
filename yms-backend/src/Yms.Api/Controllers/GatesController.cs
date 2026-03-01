@@ -47,7 +47,6 @@ public sealed class GatesController : ControllerBase
     /// Gets all gates with real-time status based on current vehicle activity
     /// </summary>
     [HttpGet]
-    [Authorize(Roles = $"{nameof(UserRole.Admin)},{nameof(UserRole.YardManager)},{nameof(UserRole.GateSecurity)},{nameof(UserRole.ViewOnly)}")]
     public async Task<ActionResult<List<GateDto>>> GetAll(CancellationToken cancellationToken = default)
     {
         var nowUtc = DateTime.UtcNow;
