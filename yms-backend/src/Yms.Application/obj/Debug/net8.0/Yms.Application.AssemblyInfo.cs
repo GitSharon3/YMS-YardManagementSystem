@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Yms.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+61d51bf1c0e28fb0f32dc1c97faa096ea3e7be8d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b9ade35bf85466d7ef8ff738615caa7bce72e4a2")]
 [assembly: System.Reflection.AssemblyProductAttribute("Yms.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Yms.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

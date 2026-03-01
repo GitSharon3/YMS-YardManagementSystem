@@ -1,0 +1,43 @@
+# ---- OS / Editor ----
+.DS_Store
+Thumbs.db
+
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# ---- Logs ----
+logs/
+*.log
+
+# ---- Node / Frontend (Vite/React) ----
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/.vite/
+**/.cache/
+**/.turbo/
+
+# Env files (never commit)
+**/.env
+**/.env.*
+
+# ---- .NET / Backend ----
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+
+# dotnet tooling
+.nuget/
+
+# ---- Test coverage ----
+**/coverage/
+
+# ---- Misc ----
+*.swp
+*.swo
